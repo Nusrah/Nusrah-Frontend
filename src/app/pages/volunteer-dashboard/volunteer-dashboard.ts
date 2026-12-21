@@ -58,6 +58,7 @@ export class VolunteerDashboardComponent implements OnInit {
   selectedAdditionalFiles: File[] = [];
   selectedVerificationDocs: File[] = [];
   selectedCampaignModal: any = null;
+  mTab = 'info';
   selectedImageView: string | null = null;
   selectedImageTitle: string | null = null;
 
@@ -244,6 +245,7 @@ export class VolunteerDashboardComponent implements OnInit {
 
   openCampaignManageModal(campaign: any): void {
     this.selectedCampaignModal = { ...campaign };
+    this.mTab = 'info';
   }
 
   closeCampaignManageModal(): void {
@@ -258,7 +260,7 @@ export class VolunteerDashboardComponent implements OnInit {
   deleteProgressImage(campaign: any, imageIndex: number): void {
     if (!confirm('Are you sure you want to delete this progress photo?')) return;
     const updatedImages = campaign.additional_images.filter((_: any, i: number) => i !== imageIndex);
-    this.http.put(`${API}/campaigns/${campaign.id}`, { ...campaign, additional_images: updatedImages }).subscribe({
+    this.http.put(`${API}/campaigns/${campaign.id}`, { additional_images: updatedImages }).subscribe({
       next: () => {
         campaign.additional_images = updatedImages;
         if (this.selectedCampaignModal) this.selectedCampaignModal.additional_images = updatedImages;
@@ -267,7 +269,7 @@ export class VolunteerDashboardComponent implements OnInit {
       },
       error: err => {
         console.error('Failed to delete image', err);
-        alert('Could not delete image. Please try again.');
+        alert(typeof err.error?.detail === 'string' && err.status < 500 ? err.error.detail : 'Could not delete image. Please try again.');
       }
     });
   }

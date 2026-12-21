@@ -61,6 +61,8 @@ export class AdminDashboardComponent implements OnInit {
   newVolunteer = this.emptyVolunteer();
   creatingVolunteer = false;
   selectedCampaignModal: any = null;
+  mTab = 'info';
+  goneId = '';
   selectedVolunteerModal: any = null;
   campaignVolunteers: { [campaignId: string]: string[] } = {};
   imageModalUrl: string | null = null;
@@ -229,6 +231,7 @@ export class AdminDashboardComponent implements OnInit {
 
   openCampaignManageModal(campaign: any): void {
     this.selectedCampaignModal = { ...campaign, raised_input: campaign.raised ?? 0 };
+    this.mTab = 'info';
   }
 
   closeCampaignManageModal(): void {
@@ -558,7 +561,10 @@ export class AdminDashboardComponent implements OnInit {
 
 
   deleteCampaign(id: string): void {
-    if (confirm('Are you sure you want to delete this campaign?')) this.act(this.http.delete(`${API}/campaigns/${id}`));
+    if (!confirm('Are you sure you want to delete this campaign?')) return;
+    this.goneId = id;
+    this.selectedCampaignModal = null;
+    setTimeout(() => { this.act(this.http.delete(`${API}/campaigns/${id}`)); setTimeout(() => (this.goneId = ''), 1500); }, 450);
   }
 
   createVolunteer(): void {
@@ -589,6 +595,9 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   deleteVolunteer(id: string): void {
-    if (confirm('Are you sure you want to delete this volunteer?')) this.act(this.http.delete(`${API}/admin/volunteers/${id}`));
+    if (!confirm('Are you sure you want to delete this volunteer?')) return;
+    this.goneId = id;
+    this.selectedVolunteerModal = null;
+    setTimeout(() => { this.act(this.http.delete(`${API}/admin/volunteers/${id}`)); setTimeout(() => (this.goneId = ''), 1500); }, 450);
   }
 }

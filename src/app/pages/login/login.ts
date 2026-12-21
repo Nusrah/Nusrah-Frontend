@@ -42,6 +42,7 @@ export class LoginComponent {
   }
 
   private fail(message: string) {
+    alert(message);
     this.errorMessage = message;
     this.cdr.detectChanges();
   }
@@ -54,6 +55,7 @@ export class LoginComponent {
   }
 
   onLogin() {
+    if (!this.email.trim() || !this.password.trim()) return this.fail('Please enter your email and password.');
     this.begin();
     this.http.post<any>('/api/auth/login', { email: this.email.trim(), password: this.password.trim() }).subscribe({
       next: (res) => {

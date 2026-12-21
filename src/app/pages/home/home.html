@@ -27,7 +27,7 @@
                 <span *ngFor="let c of ['Verified campaigns', 'Direct to beneficiaries', 'Live progress updates']" class="inline-flex items-center gap-1.5 rounded-full bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] px-3 py-1.5 text-xs font-medium text-[#4A3627] dark:text-[#EAE5E1]"><span class="text-[#B5601F] dark:text-[#DF8642] font-bold">✓</span>{{ c }}</span>
               </div>
               <ng-container *ngTemplateOutlet="verseTpl; context: { $implicit: heroVerses[0] }"></ng-container>
-              <div class="pt-1"><a routerLink="/campaigns" class="block sm:inline-block text-center w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Explore Campaigns</a></div>
+              <div class="pt-1"><a magnetic routerLink="/campaigns" class="block sm:inline-block text-center w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Explore Campaigns</a></div>
             </div>
             <div class="relative h-60 sm:h-56 md:h-auto md:min-h-[580px] order-1 md:order-2"><div class="absolute inset-0 md:top-[18%] md:bottom-[14%] md:right-5 lg:right-7 overflow-hidden md:rounded-2xl"><img src="images/hero-1.jpg" alt="A mosque glowing softly at dawn" class="w-full h-full object-cover object-center"></div></div>
           </div>
@@ -39,7 +39,7 @@
                 <li *ngFor="let s of [{ b: 'Register', t: 'a free account.' }, { b: 'Submit', t: 'your campaign with the required documents.' }, { b: 'Get verified', t: 'by our team and volunteers, then go live.' }, { b: 'Receive donations', t: 'directly and share updates with donors.' }]; let i = index" class="flex items-start gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] text-xs font-bold flex items-center justify-center">{{ i + 1 }}</span><span><strong class="text-[#3E2A1E] dark:text-[#EBE4E0]">{{ s.b }}</strong> {{ s.t }}</span></li>
               </ol>
               <ng-container *ngTemplateOutlet="verseTpl; context: { $implicit: heroVerses[1] }"></ng-container>
-              <div class="pt-1"><a routerLink="/register" class="block sm:inline-block text-center w-full sm:w-auto bg-[#6B7A4F] hover:bg-[#566140] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Start a Campaign</a></div>
+              <div class="pt-1"><a magnetic routerLink="/register" class="block sm:inline-block text-center w-full sm:w-auto bg-[#6B7A4F] hover:bg-[#566140] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Start a Campaign</a></div>
             </div>
             <div class="relative h-60 sm:h-56 md:h-auto md:min-h-[580px] order-1 md:order-2"><div class="absolute inset-0 md:top-[18%] md:bottom-[14%] md:right-5 lg:right-7 overflow-hidden md:rounded-2xl"><img src="images/hero-2.png" alt="Volunteers working together to help their community" class="w-full h-full object-cover object-center"></div></div>
           </div>
@@ -69,11 +69,11 @@
   <section class="w-full" *ngIf="!loading && campaigns.length > 0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-14 pb-2">
       <div class="text-left sm:text-center max-w-2xl mx-auto mb-4 sm:mb-10">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] tracking-tight">Featured Campaigns</h2>
+        <h2 decode class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] tracking-tight">Featured Campaigns</h2>
         <p class="text-[#8A7863] dark:text-[#BFB8B1] mt-2 text-sm sm:text-base">Discover verified causes making real impact in communities</p>
       </div>
       <div class="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pt-1 pb-4 sm:pt-0 sm:pb-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <div *ngFor="let camp of campaigns" class="min-w-[86%] snap-center shrink-0 sm:min-w-0 sm:shrink bg-[#F8F2E6] dark:bg-[#221D12] rounded-2xl overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] shadow-md sm:shadow-sm flex flex-col transition-all duration-300 ease-out md:hover:-translate-y-1 hover:shadow-lg">
+        <div *ngFor="let camp of campaigns; let i = index" [style.animation-delay.ms]="i * 70" class="reveal min-w-[86%] snap-center shrink-0 sm:min-w-0 sm:shrink bg-[#F8F2E6] dark:bg-[#221D12] rounded-2xl overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] shadow-md sm:shadow-sm flex flex-col transition-all duration-300 ease-out md:hover:-translate-y-1 hover:shadow-lg">
           <div class="relative h-52 sm:h-48 w-full bg-[#3E2A1E]">
             <img [src]="camp.image_url || 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800'" [alt]="camp.title || camp.name" class="w-full h-full object-cover">
             <span class="absolute top-3 right-3 bg-[#6B7A4F] text-[#F8F2E6] text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full">{{ (camp.status || 'Active') | titlecase }}</span>
@@ -89,7 +89,7 @@
             <div class="hidden sm:block mt-1.5 w-full bg-[#E2D3B8] dark:bg-[#4F4534] rounded-full h-2 overflow-hidden"><div class="bg-[#B5601F] h-full rounded-full transition-all duration-500" [style.width.%]="(camp.progress || 0) > 100 ? 100 : (camp.progress || 0)"></div></div>
             <div class="sm:hidden mt-3">
               <div class="w-full bg-[#E2D3B8] dark:bg-[#4F4534] rounded-full h-2.5 overflow-hidden"><div class="bg-[#6B7A4F] h-full rounded-full transition-all duration-500" [style.width.%]="getPercent(camp)"></div></div>
-              <p class="mt-2 text-sm text-[#5C4433] dark:text-[#EAE5E1]"><span class="font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] text-base">₹{{ (camp.raised || 0) | number }}</span> raised of ₹{{ (camp.goal || camp.budget || 0) | number }}</p>
+              <p class="mt-2 text-sm text-[#5C4433] dark:text-[#EAE5E1]"><span class="font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] text-base">₹<span [odometer]="camp.raised || 0"></span></span> raised of ₹{{ (camp.goal || camp.budget || 0) | number }}</p>
               <p class="mt-0.5 text-xs text-[#8A7863] dark:text-[#BFB8B1]">{{ getPercent(camp) | number:'1.0-0' }}% funded · {{ camp.reach || 0 }} {{ (camp.reach || 0) === 1 ? 'donor' : 'donors' }}</p>
             </div>
             <div class="mt-auto pt-5"><a [routerLink]="['/donate', camp.id]" class="block text-center w-full bg-[#3E2A1E] hover:bg-[#2E2015] text-[#F8F2E6] font-medium px-6 py-3 rounded-full sm:rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Donate Now</a></div>

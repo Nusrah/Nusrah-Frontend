@@ -258,9 +258,9 @@
 
       <div *ngIf="errorMessage" class="text-[#F5B4A6] text-sm text-center font-medium bg-[#B5432F]/15 p-3 rounded-xl border border-[#B5432F]/40">{{ errorMessage }}</div>
 
-      <button type="submit"
+      <button type="submit" style="--bar-from:3rem" [class.btn-progress]="isSubmitting" [disabled]="isSubmitting"
               class="w-full py-3.5 px-4 rounded-xl text-base sm:text-sm font-bold text-white bg-[#B5601F] hover:bg-[#C96F28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#2A1B12] focus:ring-[#E8A25C] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] cursor-pointer">
-        Sign Up as Volunteer
+        <span *ngIf="isSubmitting" class="btn-bar"></span><span *ngIf="isSubmitting" class="sr-only">Creating account</span><span *ngIf="!isSubmitting">Sign Up as Volunteer</span>
       </button>
 
       <p class="text-center text-sm text-[#E2D3B8]">Already have an account? <a href="/login" class="font-semibold text-[#E8A25C] hover:text-white transition">Sign in</a></p>

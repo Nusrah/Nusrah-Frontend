@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { OdometerDirective } from '../../odometer';
+import { MagneticDirective, DecodeDirective } from '../../fx';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, OdometerDirective, MagneticDirective, DecodeDirective],
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })

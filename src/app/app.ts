@@ -5,11 +5,12 @@ import { filter } from 'rxjs/operators';
 import { NavbarComponent } from './components/shared/navbar/navbar';
 import { FooterComponent } from './components/shared/footer/footer';
 import { ChatbotComponent } from './components/shared/chatbot/chatbot';
+import { ToastComponent } from './toast';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterModule, NavbarComponent, FooterComponent, ChatbotComponent],
+  imports: [CommonModule, RouterModule, NavbarComponent, FooterComponent, ChatbotComponent, ToastComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.scss']
 })

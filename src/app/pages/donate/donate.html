@@ -93,13 +93,13 @@
       <div class="sm:hidden flex items-end justify-between gap-3">
         <div class="min-w-0">
           <p class="text-[11px] font-semibold text-[#8A7863] dark:text-[#BFB8B1] uppercase tracking-wide">Raised so far</p>
-          <p class="text-2xl font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] leading-tight truncate">₹{{ (campaign.raised || 0) | number }}</p>
+          <p class="text-2xl font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] leading-tight truncate">₹<span [odometer]="campaign.raised || 0"></span></p>
           <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1]">of ₹{{ (campaign.goal || 0) | number }} goal</p>
         </div>
         <span class="shrink-0 bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] text-sm font-extrabold px-3 py-1.5 rounded-full">{{ fundedPercent }}%</span>
       </div>
       <div class="hidden sm:flex sm:flex-row sm:justify-between text-sm font-semibold text-[#4A3627] dark:text-[#EAE5E1]">
-        <span>Raised: ₹{{ (campaign.raised || 0) | number }}</span>
+        <span>Raised: ₹<span [odometer]="campaign.raised || 0"></span></span>
         <span>Donations Needed: ₹{{ (campaign.goal || 0) | number }}</span>
       </div>
       <div class="w-full bg-[#E5D8C0] dark:bg-[#393020] rounded-full h-3 overflow-hidden">
@@ -116,7 +116,7 @@
         </div>
       </div>
     </div>
-    <div #donateBox class="scroll-mt-20 bg-[#3E2A1E] text-white p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl space-y-6 shadow-md border border-[#B5601F]/20">
+    <div #donateBox class="stage scroll-mt-20 bg-[#3E2A1E] text-white p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl space-y-6 shadow-md border border-[#B5601F]/20">
       <div class="max-w-xl">
         <div class="inline-flex items-center gap-1.5 bg-[#B5601F]/20 text-[#E8A25C] text-[10px] sm:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-[#B5601F]/30"><span>🔒</span> Secure & Verified</div>
         <h3 class="text-xl sm:text-2xl font-bold mb-2">Donate Securely via Razorpay</h3>
@@ -149,9 +149,9 @@
         <div class="sm:hidden flex flex-wrap items-center justify-center gap-1.5 mb-3">
           <span *ngFor="let m of ['UPI', 'Cards', 'NetBanking', 'Wallet']" class="bg-[#4A3627] border border-[#8F4A16]/60 text-[#E8C79A] text-[11px] font-semibold px-3 py-1 rounded-full">{{ m }}</span>
         </div>
-        <button (click)="payWithRazorpay()" [disabled]="isProcessingPayment || !donationAmount || donationAmount <= 0" class="w-full px-8 py-3.5 sm:py-4 bg-[#F2E9D8] hover:bg-[#F2DFC4] text-[#3E2A1E] font-bold rounded-xl text-sm sm:text-base cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2">
-          <span *ngIf="!isProcessingPayment">Donate ₹{{ (donationAmount || 0) | number }} Securely</span>
-          <span *ngIf="isProcessingPayment">Processing Secure Payment...</span>
+        <button (click)="payWithRazorpay()" [class.btn-progress]="isProcessingPayment" [class.btn-success]="paymentSuccess" [disabled]="isProcessingPayment || paymentSuccess || !donationAmount || donationAmount <= 0" class="w-full px-8 py-3.5 sm:py-4 bg-[#F2E9D8] hover:bg-[#F2DFC4] text-[#3E2A1E] font-bold rounded-xl text-sm sm:text-base cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center justify-center gap-2">
+          <span *ngIf="!isProcessingPayment && !paymentSuccess">Donate ₹{{ (donationAmount || 0) | number }} Securely</span>
+          <span *ngIf="isProcessingPayment" class="btn-bar"></span><span *ngIf="paymentSuccess" class="inline-flex items-center gap-2"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle class="chk-c" cx="12" cy="12" r="10"/><path class="chk-t" d="M7 12.5l3.2 3.2L17 9"/></svg>Jazakallah Khair!</span>
         </button>
         <p class="text-center text-[10px] text-[#C9B79E] mt-3 flex items-center justify-center gap-1.5"><span>🔒</span> Payments are processed by Razorpay. Nusrah never stores your card or bank details.</p>
       </div>
@@ -164,7 +164,7 @@
       <div class="absolute top-0 left-0 h-1 bg-[#B5601F]" [style.width.%]="fundedPercent"></div>
       <div class="min-w-0">
         <p class="text-[11px] text-[#E8C79A] leading-tight">{{ fundedPercent }}% funded</p>
-        <p class="text-base font-extrabold leading-tight truncate">₹{{ (campaign.raised || 0) | number }} <span class="text-[11px] font-medium text-[#E8C79A]">of ₹{{ (campaign.goal || 0) | number }}</span></p>
+        <p class="text-base font-extrabold leading-tight truncate">₹<span [odometer]="campaign.raised || 0"></span> <span class="text-[11px] font-medium text-[#E8C79A]">of ₹{{ (campaign.goal || 0) | number }}</span></p>
       </div>
       <button type="button" [tabindex]="showDonateBar ? 0 : -1" (click)="donateBox.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="shrink-0 bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold px-6 py-2.5 rounded-full text-sm active:scale-95 transition cursor-pointer">Donate</button>
     </div>

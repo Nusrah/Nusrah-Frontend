@@ -90,7 +90,7 @@
 
     <!-- Campaign cards -->
     <section class="space-y-5 sm:space-y-6">
-      <div *ngIf="loading" class="text-center py-14 sm:py-16 text-[#8A7863] dark:text-[#BFB8B1] font-medium bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl sm:rounded-3xl border border-[#E2D3B8] dark:border-[#4F4534] shadow-sm px-4">Loading campaigns...</div>
+      <div *ngIf="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"><div *ngFor="let s of [1,2,3]" class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] bg-[#F2E9D8] dark:bg-[#221D12]"><div class="h-44 sm:h-48 skel"></div><div class="p-5 sm:p-6 space-y-3"><div class="h-5 w-3/4 rounded skel"></div><div class="h-3 w-full rounded skel"></div><div class="h-3 w-5/6 rounded skel"></div><div class="h-3 w-full rounded-full skel mt-5"></div><div class="h-11 w-full rounded-2xl skel"></div></div></div></div>
 
       <div *ngIf="!loading && filteredCampaigns.length === 0" class="text-center py-14 sm:py-16 bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl sm:rounded-3xl border border-[#E2D3B8] dark:border-[#4F4534] shadow-xs px-4">
         <p class="text-[#8A7863] dark:text-[#BFB8B1] text-sm sm:text-base font-medium">No campaigns match your search{{ selectedCategory !== 'All' ? ' in "' + selectedCategory + '"' : '' }}.</p>
@@ -98,7 +98,7 @@
       </div>
 
       <div *ngIf="!loading && filteredCampaigns.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-        <div *ngFor="let camp of filteredCampaigns" [routerLink]="['/donate', camp.id]" class="bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl sm:rounded-3xl shadow-md overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] flex flex-col cursor-pointer transition-all duration-300 ease-out active:scale-[0.98] md:hover:-translate-y-2 hover:shadow-2xl md:hover:scale-[1.02]">
+        <div *ngFor="let camp of filteredCampaigns; let i = index" [style.animation-delay.ms]="i * 70" [routerLink]="['/donate', camp.id]" class="reveal bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl sm:rounded-3xl shadow-md overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] flex flex-col cursor-pointer transition-all duration-300 ease-out active:scale-[0.98] md:hover:-translate-y-2 hover:shadow-2xl md:hover:scale-[1.02]">
           <div class="h-44 sm:h-48 w-full bg-[#E5D8C0] dark:bg-[#393020] overflow-hidden relative">
             <img [src]="camp.image_url || 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800'" [alt]="camp.title || camp.name" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
             <span class="absolute top-3 right-3 bg-[#B5601F] text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">{{ camp.status }}</span>

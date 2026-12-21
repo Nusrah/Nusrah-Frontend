@@ -133,8 +133,8 @@
 </div>
 
 <ng-template #submitBtn let-busy let-idle="idle">
-  <button type="submit" [disabled]="isLoading"
-          class="w-full py-3.5 px-4 rounded-xl text-base sm:text-sm font-bold text-white bg-[#B5601F] hover:bg-[#C96F28] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#2A1B12] focus:ring-[#E8A25C] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] cursor-pointer">{{ isLoading ? busy : idle }}</button>
+  <button type="submit" style="--bar-from:3rem" [class.btn-progress]="isLoading" [disabled]="isLoading"
+          class="w-full py-3.5 px-4 rounded-xl text-base sm:text-sm font-bold text-white bg-[#B5601F] hover:bg-[#C96F28] disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#2A1B12] focus:ring-[#E8A25C] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] cursor-pointer"><span *ngIf="isLoading" class="btn-bar"></span><span *ngIf="isLoading" class="sr-only">{{ busy }}</span><span *ngIf="!isLoading">{{ idle }}</span></button>
 </ng-template>
 <ng-template #successBox>
   <div *ngIf="successMessage" class="text-[#CFE3B4] text-sm text-center font-medium bg-[#6C7154]/20 p-3 rounded-xl border border-[#6C7154]/50">{{ successMessage }}</div>

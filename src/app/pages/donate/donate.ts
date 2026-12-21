@@ -4,13 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Subject, takeUntil, map, switchMap, distinctUntilChanged, EMPTY } from 'rxjs';
+import { OdometerDirective } from '../../odometer';
 
 declare var Razorpay: any;
 
 @Component({
   selector: 'app-donate',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, HttpClientModule],
+  imports: [CommonModule, FormsModule, RouterModule, HttpClientModule, OdometerDirective],
   templateUrl: './donate.html'
 })
 export class DonateComponent implements OnInit, OnDestroy {
@@ -25,6 +26,7 @@ export class DonateComponent implements OnInit, OnDestroy {
   donorEmail = '';
   donorMessage = '';
   isProcessingPayment = false;
+  paymentSuccess = false;
   private destroy$ = new Subject<void>();
 
   // ---- Mobile helpers ----
@@ -185,7 +187,7 @@ export class DonateComponent implements OnInit, OnDestroy {
       next: (res) => {
         this.isProcessingPayment = false;
         if (res.success) {
-          alert('Jazakallah Khair! Your donation was successful and recorded.');
+          this.paymentSuccess = true; setTimeout(() => { this.paymentSuccess = false; this.cdRef.detectChanges(); }, 2600);
           if (this.campaign) {
             this.campaign.raised = res.new_raised;
             if (res.new_reach !== undefined) this.campaign.reach = res.new_reach;

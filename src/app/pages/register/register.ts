@@ -22,6 +22,7 @@ export class RegisterComponent implements OnDestroy {
   referral = '';
   errorMessage = '';
   showPassword = false;
+  isSubmitting = false;
   showRegisterModal = false;
   showSuccessModal = false;
   countdownSeconds = 10;
@@ -154,7 +155,7 @@ export class RegisterComponent implements OnDestroy {
       : !this.city.trim() || !/^[A-Za-z\s,]+$/.test(this.city) ? 'City must contain only text (e.g., City, State).'
       : '';
     this.errorMessage = error;
-    if (error) return this.cdr.detectChanges();
+    if (error) { alert(error); return this.cdr.detectChanges(); }
 
     const payload = {
       full_name: this.fullName.trim(),
@@ -167,16 +168,20 @@ export class RegisterComponent implements OnDestroy {
       role: 'volunteer',
       approval_status: 'pending'
     };
+    this.isSubmitting = true;
     this.http.post<any>('/api/auth/register', payload).subscribe({
       next: () => {
         this.countdownSeconds = 10;
+        this.isSubmitting = false;
         this.showRegisterModal = false; // scroll stays locked while the success modal is open
         this.showSuccessModal = true;
         this.cdr.detectChanges();
         this.startCountdown();
       },
       error: (err) => {
+        this.isSubmitting = false;
         this.errorMessage = err.error?.detail || 'Registration failed. Please check your details.';
+        alert(this.errorMessage);
         this.cdr.detectChanges();
         console.error(err);
       }
