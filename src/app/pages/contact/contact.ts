@@ -26,7 +26,7 @@ export class ContactComponent {
 
   readonly infoCards = [
     {
-      icon: '⏳',
+      icon: 'hourglass-split',
       title: 'Response Time',
       text: 'Every message is read by a real person on our team.',
       points: [
@@ -36,7 +36,7 @@ export class ContactComponent {
       ]
     },
     {
-      icon: '📝',
+      icon: 'pencil-square',
       title: 'Before You Write',
       text: 'A few details help us answer you faster and more accurately.',
       points: [
@@ -46,7 +46,7 @@ export class ContactComponent {
       ]
     },
     {
-      icon: '🤝',
+      icon: 'people',
       title: 'How We Can Help',
       text: 'We are here for donors, volunteers and the wider community.',
       points: [

@@ -11,9 +11,9 @@
           <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm sm:text-base leading-relaxed">Every campaign is inspected and verified by our team before it goes live. Find a project, give securely, and follow its progress.</p>
         </div>
         <div class="flex flex-wrap gap-2 lg:justify-end">
-          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-full">🔍 Verified on the ground</span>
-          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-full">💳 Secure payments via Razorpay</span>
-          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-full">✨ Sadaqah Jariyah</span>
+          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-md"><i class="bi bi-search"></i> Verified on the ground</span>
+          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-md"><i class="bi bi-credit-card"></i> Secure payments via Razorpay</span>
+          <span class="inline-flex items-center gap-1.5 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-[#4A3627] dark:text-[#EAE5E1] text-xs font-semibold px-3 py-1.5 rounded-md"><i class="bi bi-stars"></i> Sadaqah Jariyah</span>
         </div>
       </div>
 
@@ -21,12 +21,12 @@
 
       <!-- Mobile-only toggle for the search & filter controls -->
       <button type="button" (click)="toggleFilters()" [attr.aria-expanded]="isFiltersOpen" class="sm:hidden w-full flex items-center gap-3 p-4 rounded-2xl bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] text-left cursor-pointer">
-        <span aria-hidden="true" class="text-lg shrink-0">🔍</span>
+        <span aria-hidden="true" class="text-lg shrink-0"><i class="bi bi-search"></i></span>
         <span class="flex-1 min-w-0">
           <span class="block text-sm font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Search &amp; Filter Campaigns</span>
           <span class="block text-xs text-[#8A7863] dark:text-[#BFB8B1]">Name, city, category and sorting</span>
         </span>
-        <span *ngIf="hasActiveFilters && !isFiltersOpen" class="shrink-0 bg-[#B5601F] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Active</span>
+        <span *ngIf="hasActiveFilters && !isFiltersOpen" class="shrink-0 bg-[#B5601F] text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Active</span>
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-5 h-5 text-[#3E2A1E] dark:text-[#EBE4E0] transition-transform duration-300" [ngClass]="isFiltersOpen ? 'rotate-180' : ''"><path d="M6 9l6 6 6-6"/></svg>
       </button>
 
@@ -36,7 +36,7 @@
         <div>
           <label for="searchName" class="block text-[11px] font-bold text-[#5C4433] dark:text-[#EAE5E1] uppercase tracking-wide mb-1.5">Masjid or campaign</label>
           <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A89880]">🔍︎</span>
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A89880]"><i class="bi bi-search"></i>︎</span>
             <input id="searchName" type="text" [(ngModel)]="searchName" placeholder="Search by name..." class="w-full pl-11 pr-4 py-3 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] rounded-2xl text-sm text-[#3E2A1E] dark:text-[#EBE4E0] placeholder:text-[#A89880] focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] focus:border-[#B5601F] outline-none transition">
           </div>
         </div>
@@ -44,7 +44,7 @@
         <div>
           <label for="searchCity" class="block text-[11px] font-bold text-[#5C4433] dark:text-[#EAE5E1] uppercase tracking-wide mb-1.5">City</label>
           <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A89880]">📍︎</span>
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A89880]"><i class="bi bi-geo-alt"></i>︎</span>
             <input id="searchCity" type="text" [(ngModel)]="searchCity" placeholder="Search by city..." class="w-full pl-11 pr-4 py-3 bg-[#F8F2E6] dark:bg-[#1F1A0F] border border-[#E2D3B8] dark:border-[#4F4534] rounded-2xl text-sm text-[#3E2A1E] dark:text-[#EBE4E0] placeholder:text-[#A89880] focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] focus:border-[#B5601F] outline-none transition">
           </div>
         </div>
@@ -62,7 +62,7 @@
                 [ngClass]="selectedCategory === cat ? 'bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] font-bold' : 'text-[#4A3627] dark:text-[#EAE5E1] hover:bg-[#F2E9D8] dark:hover:bg-[#221D12] font-medium'"
                 class="w-full flex items-center justify-between gap-2 text-left px-4 py-2.5 text-sm transition-colors cursor-pointer">
                 <span class="truncate">{{ cat }}</span>
-                <span *ngIf="selectedCategory === cat" class="text-[#B5601F] dark:text-[#DF8642] shrink-0">✓</span>
+                <span *ngIf="selectedCategory === cat" class="text-[#B5601F] dark:text-[#DF8642] shrink-0"><i class="bi bi-check-lg"></i></span>
               </button>
             </div>
           </div>
@@ -101,9 +101,9 @@
         <div *ngFor="let camp of filteredCampaigns; let i = index" [style.animation-delay.ms]="i * 70" [routerLink]="['/donate', camp.id]" class="reveal bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl sm:rounded-3xl shadow-md overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] flex flex-col cursor-pointer transition-all duration-300 ease-out active:scale-[0.98] md:hover:-translate-y-2 hover:shadow-2xl md:hover:scale-[1.02]">
           <div class="h-44 sm:h-48 w-full bg-[#E5D8C0] dark:bg-[#393020] overflow-hidden relative">
             <img [src]="camp.image_url || 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800'" [alt]="camp.title || camp.name" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-            <span class="absolute top-3 right-3 bg-[#B5601F] text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-full shadow-xs">{{ camp.status }}</span>
-            <span *ngIf="camp.category" class="absolute top-3 left-3 bg-[#3E2A1E]/85 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-full">{{ camp.category }}</span>
-            <span *ngIf="camp.location" class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-medium px-3 py-1 rounded-xl">📍 {{ camp.location }}</span>
+            <span class="absolute top-3 right-3 bg-[#B5601F] text-white text-[10px] sm:text-xs font-bold px-3 py-1.5 rounded-md shadow-xs">{{ camp.status }}</span>
+            <span *ngIf="camp.category" class="absolute top-3 left-3 bg-[#3E2A1E]/85 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-semibold px-3 py-1 rounded-md">{{ camp.category }}</span>
+            <span *ngIf="camp.location" class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-medium px-3 py-1 rounded-xl"><i class="bi bi-geo-alt"></i> {{ camp.location }}</span>
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
             <div>
@@ -135,7 +135,7 @@
       <div class="sm:hidden grid grid-cols-1 gap-3">
         <div *ngFor="let c of infoCards; let i = index" class="rounded-2xl bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] shadow-xs">
           <button type="button" (click)="toggleInfoCard(i)" [attr.aria-expanded]="isInfoCardOpen(i)" class="w-full flex items-center gap-3 p-4 text-left cursor-pointer">
-            <div aria-hidden="true" [ngClass]="c.iconCls" class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0">{{ c.icon }}</div>
+            <div aria-hidden="true" [ngClass]="c.iconCls" class="w-10 h-10 rounded-xl flex items-center justify-center text-base shrink-0"><i class="bi" [ngClass]="'bi-' + c.icon"></i></div>
             <span class="flex-1 text-base font-bold text-[#3E2A1E] dark:text-[#EBE4E0] leading-snug">{{ c.title }}</span>
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-5 h-5 text-[#3E2A1E] dark:text-[#EBE4E0] transition-transform duration-300" [ngClass]="isInfoCardOpen(i) ? 'rotate-180' : ''"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -145,7 +145,7 @@
                 <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm leading-relaxed">{{ c.desc }}</p>
                 <ul class="space-y-2.5 text-xs text-[#4A3627] dark:text-[#EAE5E1]">
                   <li *ngFor="let item of c.items; let j = index" class="flex items-start gap-2.5">
-                    <span [ngClass]="c.tick" class="font-bold shrink-0">{{ c.num ? (j + 1) + '.' : '✓' }}</span> {{ item }}
+                    <span [ngClass]="c.tick" class="font-bold shrink-0"><ng-container *ngIf="c.num">{{ j + 1 }}.</ng-container><i *ngIf="!c.num" class="bi bi-check-lg"></i></span> {{ item }}
                   </li>
                 </ul>
               </div>
@@ -155,7 +155,7 @@
 
         <div class="rounded-2xl bg-gradient-to-br from-[#2A1B12] to-[#6B380F] text-white shadow-xs">
           <button type="button" (click)="toggleInfoCard(infoCards.length)" [attr.aria-expanded]="isInfoCardOpen(infoCards.length)" class="w-full flex items-center gap-3 p-4 text-left cursor-pointer">
-            <div aria-hidden="true" class="w-10 h-10 bg-[#B5601F]/20 text-[#E8A25C] rounded-xl flex items-center justify-center text-base shrink-0 border border-[#B5601F]/30">✨</div>
+            <div aria-hidden="true" class="w-10 h-10 bg-[#B5601F]/20 text-[#E8A25C] rounded-xl flex items-center justify-center text-base shrink-0 border border-[#B5601F]/30"><i class="bi bi-stars"></i></div>
             <span class="flex-1 text-base font-bold text-white leading-snug">Rewards for Building the House of Allah</span>
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-5 h-5 text-[#F8F2E6] transition-transform duration-300" [ngClass]="isInfoCardOpen(infoCards.length) ? 'rotate-180' : ''"><path d="M6 9l6 6 6-6"/></svg>
           </button>
@@ -172,18 +172,18 @@
 
       <div class="hidden sm:grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
         <div *ngFor="let c of infoCards" class="bg-[#F2E9D8] dark:bg-[#221D12] p-5 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl shadow-md border border-[#E2D3B8] dark:border-[#4F4534] transition-all duration-300 ease-out md:hover:-translate-y-1.5 hover:shadow-xl space-y-3 sm:space-y-4">
-          <div [ngClass]="c.iconCls" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shadow-xs">{{ c.icon }}</div>
+          <div [ngClass]="c.iconCls" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shadow-xs"><i class="bi" [ngClass]="'bi-' + c.icon"></i></div>
           <h3 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">{{ c.title }}</h3>
           <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm leading-relaxed">{{ c.desc }}</p>
           <ul class="space-y-2.5 text-xs sm:text-sm text-[#4A3627] dark:text-[#EAE5E1] pt-2">
             <li *ngFor="let item of c.items; let i = index" class="flex items-start gap-2.5">
-              <span [ngClass]="c.tick" class="font-bold shrink-0">{{ c.num ? (i + 1) + '.' : '✓' }}</span> {{ item }}
+              <span [ngClass]="c.tick" class="font-bold shrink-0"><ng-container *ngIf="c.num">{{ i + 1 }}.</ng-container><i *ngIf="!c.num" class="bi bi-check-lg"></i></span> {{ item }}
             </li>
           </ul>
         </div>
 
         <div class="bg-gradient-to-br from-[#2A1B12] to-[#6B380F] text-white p-5 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl shadow-md transition-all duration-300 ease-out md:hover:-translate-y-1.5 hover:shadow-xl space-y-3 sm:space-y-4">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-[#B5601F]/20 text-[#E8A25C] rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shadow-xs border border-[#B5601F]/30">✨</div>
+          <div class="w-11 h-11 sm:w-12 sm:h-12 bg-[#B5601F]/20 text-[#E8A25C] rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shadow-xs border border-[#B5601F]/30"><i class="bi bi-stars"></i></div>
           <h3 class="text-lg sm:text-xl font-bold text-white">Rewards for Building the House of Allah</h3>
           <p class="text-[#E2D3B8] text-sm leading-relaxed">Supporting the construction, maintenance, and needs of masjids brings immense spiritual barakah and acts as continuous charity (*Sadaqah Jariyah*).</p>
           <div class="bg-[#F2E9D8]/10 dark:bg-[#221D12]/10 p-4 rounded-2xl border border-white/10 text-xs sm:text-sm text-[#E8C79A] italic">"Whoever builds a mosque for the sake of Allah, Allah will build for him a house like it in Paradise." (Sahih Al-Bukhari)</div>

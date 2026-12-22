@@ -50,8 +50,8 @@
     <div class="space-y-4">
       <h3 class="text-[#E8B77C] dark:text-[#F0C48A] font-semibold text-sm tracking-wide">Contact Us</h3>
       <ul class="space-y-3 text-sm text-[#C9B79E] dark:text-[#DCC9AE]">
-        <li *ngFor="let c of [['tel:+919876543210', '📞', '+91 98765 43210'], ['mailto:nusrah.support@gmail.com', '✉️', 'nusrah.support@gmail.com'], ['https://wa.me/919876543210', '💬', 'WhatsApp Support']]">
-          <a [href]="c[0]" [attr.target]="c[0].startsWith('https') ? '_blank' : null" [attr.rel]="c[0].startsWith('https') ? 'noopener noreferrer' : null" class="hover:text-[#B5601F] dark:hover:text-[#DF8642] transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center space-x-2"><span>{{ c[1] }}</span><span>{{ c[2] }}</span></a>
+        <li *ngFor="let c of [['tel:+919876543210', 'telephone', '+91 98765 43210'], ['mailto:nusrah.support@gmail.com', 'envelope', 'nusrah.support@gmail.com'], ['https://wa.me/919876543210', 'chat-dots', 'WhatsApp Support']]">
+          <a [href]="c[0]" [attr.target]="c[0].startsWith('https') ? '_blank' : null" [attr.rel]="c[0].startsWith('https') ? 'noopener noreferrer' : null" class="hover:text-[#B5601F] dark:hover:text-[#DF8642] transition-all duration-300 ease-out hover:-translate-y-0.5 inline-flex items-center space-x-2"><span><i class="bi" [ngClass]="'bi-' + c[1]"></i></span><span>{{ c[2] }}</span></a>
         </li>
       </ul>
     </div>

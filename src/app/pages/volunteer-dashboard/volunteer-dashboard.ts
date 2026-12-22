@@ -1,9 +1,10 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../../theme';
+import { OdometerDirective } from '../../odometer';
 
 const API = '/api';
 const emptyCampaign = () => ({ title: '', location: '', description: '', goal: 0, category: '', information: '', end_date: '', bank_account_name: '', bank_account_number: '', bank_ifsc_code: '', bank_name: '', upi_id: '' });
@@ -38,7 +39,7 @@ function checkFiles(files: File[], kind: 'image' | 'doc'): File[] {
 @Component({
   selector: 'app-volunteer-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, OdometerDirective],
   templateUrl: './volunteer-dashboard.html'
 })
 export class VolunteerDashboardComponent implements OnInit {
@@ -46,7 +47,8 @@ export class VolunteerDashboardComponent implements OnInit {
   assignedCampaignIds: string[] = [];
   loading = true;
   creatingCampaign = false;
-  activeTab: 'profile' | 'campaigns' = 'profile';
+  activeTab: 'overview' | 'campaigns' | 'profile' = 'overview';
+  showRequestForm = false;
   isEditingProfile = false;
   mobileMenuOpen = false;
   volunteerProfile: any = { name: '', email: '', phone: '', city: '', bio: '', photo_url: '' };
@@ -127,13 +129,47 @@ export class VolunteerDashboardComponent implements OnInit {
     localStorage.setItem('user_profile', JSON.stringify(this.volunteerProfile));
   }
 
+  private readonly titles: Record<string, string[]> = {
+    overview: ['Overview', ''],
+    campaigns: ['My Campaigns', 'Track your assigned campaigns, add progress updates and request new ones.'],
+    profile: ['My Profile', 'Keep your volunteer details up to date.']
+  };
+  pageTitle(): string { return this.titles[this.activeTab][0]; }
+  pageSub(): string {
+    if (this.activeTab === 'overview') return 'Welcome back, ' + String(this.volunteerProfile.name || 'volunteer').split(' ')[0] + '.';
+    return this.titles[this.activeTab][1];
+  }
+  quick(a: number): void {
+    if (a === 1) { this.activeTab = 'campaigns'; this.showRequestForm = true; }
+    else this.activeTab = a === 2 ? 'campaigns' : 'profile';
+  }
+  get liveCampaigns(): number { return this.assignedCampaigns.filter(c => String(c.status || '').toLowerCase() === 'active').length; }
+  get waitingCampaigns(): number { return this.assignedCampaigns.filter(c => ['pending', 'pending_bank_details'].includes(String(c.status || '').toLowerCase())).length; }
+  get raisedTotal(): number { return this.assignedCampaigns.reduce((s, c) => s + (Number(c.raised) || 0), 0); }
+  private topKey = '';
+  private topMemo: any[] = [];
+  get topAssigned(): any[] {
+    const list = this.assignedCampaigns;
+    const key = list.map(c => `${c.id}:${c.status}:${c.raised}`).join(',');
+    if (key !== this.topKey) {
+      this.topKey = key;
+      this.topMemo = [...list].sort((a, b) => (Number(b.raised) || 0) - (Number(a.raised) || 0)).slice(0, 6).map(c => {
+        const raised = Number(c.raised) || 0, goal = Number(c.goal ?? c.budget) || 0;
+        return { title: c.title, raised, goal, pct: goal > 0 ? Math.min(100, (raised / goal) * 100) : 0 };
+      });
+    }
+    return this.topMemo;
+  }
+  @HostListener('document:keydown.escape')
+  closeForm(): void { this.showRequestForm = false; }
+
   logout(): void {
     localStorage.removeItem('user_profile');
     localStorage.removeItem('token');
     this.router.navigate(['/']);
   }
 
-  setActiveTab(tab: 'profile' | 'campaigns'): void {
+  setActiveTab(tab: 'overview' | 'campaigns' | 'profile'): void {
     this.activeTab = tab;
   }
 
@@ -384,6 +420,7 @@ export class VolunteerDashboardComponent implements OnInit {
       next: () => {
         this.creatingCampaign = false;
         alert('Campaign submitted successfully! Waiting for admin approval to go live.');
+        this.showRequestForm = false;
         this.loadCampaigns();
         this.newCampaign = emptyCampaign();
         this.selectedFile = this.selectedQrCodeFile = null;

@@ -57,7 +57,7 @@ html, body {
 .drawer { animation: drawer-in .45s cubic-bezier(.2,.8,.2,1); }
 @media (max-width: 639px) { .drawer { animation-name: sheet-in; } }
 
-.tab-pill { padding: .4rem .9rem; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; color: #5C4433; cursor: pointer; transition: background .3s, color .3s, transform .2s; }
+.tab-pill { padding: .4rem .9rem; border-radius: .5rem; font-size: .75rem; font-weight: 600; white-space: nowrap; color: #5C4433; cursor: pointer; transition: background .3s, color .3s, transform .2s; }
 .tab-pill:active { transform: scale(.95); }
 .tab-pill.on { background: #B5601F; color: #fff; }
 :root.dark .tab-pill { color: #C9B79E; }
@@ -83,3 +83,24 @@ body:has(.stage:focus-within)::after { content: ""; position: fixed; inset: 0; b
 .c-yes { background: #B5601F; color: #fff; }
 .confirm-card.danger .c-yes { background: #B5432F; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(1.5rem) scale(.94); } }
+.side-link { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .65rem .85rem; border-radius: .6rem; font-size: .875rem; font-weight: 500; color: #D9C7AA; cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+.side-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.side-link:active { transform: scale(.98); }
+.side-link.on { background: #B5601F; color: #fff; }
+.side-link .bi { font-size: 1.05rem; }
+.side-count { background: #E8A25C; color: #3E2A1E; font-size: .7rem; font-weight: 700; padding: .05rem .45rem; border-radius: .35rem; }
+
+.dcard { background: #F2E9D8; border: 1px solid #E2D3B8; border-radius: 1rem; box-shadow: 0 1px 2px rgba(62,42,30,.06); transition: transform .25s, box-shadow .25s; }
+:root.dark .dcard { background: #221D12; border-color: #4F4534; }
+.kpi:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(62,42,30,.12); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
+.fade-up > * { animation: fade-up .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.fade-up > *:nth-child(2) { animation-delay: .08s; }
+.fade-up > *:nth-child(3) { animation-delay: .16s; }
+@keyframes bar-grow { from { transform: scaleX(0); } }
+.bar-fill { transform-origin: left; animation: bar-grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes donut-in { from { stroke-dasharray: 0 100; } }
+.donut-seg { animation: donut-in 1s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.modal-form { box-shadow: 0 0 0 100vmax rgba(20,12,4,.6), 0 25px 60px rgba(0,0,0,.35); animation: modal-in .35s cubic-bezier(.2,.8,.2,1); }

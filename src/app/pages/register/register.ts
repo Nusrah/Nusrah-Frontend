@@ -62,7 +62,7 @@ export class RegisterComponent implements OnDestroy {
 
   roles = [
     {
-      icon: '📋',
+      icon: 'clipboard-check',
       title: 'Roles & Responsibilities',
       text: 'Your primary mission is ensuring complete transparency and trust across campaigns.',
       points: [
@@ -72,7 +72,7 @@ export class RegisterComponent implements OnDestroy {
       ]
     },
     {
-      icon: '🕌',
+      icon: 'moon-stars',
       title: 'Local Masjid Assignment',
       text: 'Community work starts locally. Admins assign each volunteer to their nearest masjid or one of their preference.',
       points: [
@@ -82,7 +82,7 @@ export class RegisterComponent implements OnDestroy {
       ]
     },
     {
-      icon: '📊',
+      icon: 'bar-chart',
       title: 'Ground Work & Digital Updates',
       text: 'An exclusive volunteer portal lets you document field findings and keep donors updated in real time.',
       points: [

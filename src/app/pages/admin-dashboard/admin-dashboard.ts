@@ -1,10 +1,11 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ThemeService } from '../../../theme';
+import { OdometerDirective } from '../../odometer';
 
 const API = '/api';
 
@@ -34,12 +35,12 @@ function checkFiles(files: File[], kind: 'image' | 'doc'): File[] {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, OdometerDirective],
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.scss']
 })
 export class AdminDashboardComponent implements OnInit {
-  activeTab: 'campaigns' | 'volunteers' = 'campaigns';
+  activeTab: 'overview' | 'approvals' | 'campaigns' | 'volunteers' = 'overview';
   showCreateCampaignForm = false;
   showCreateVolunteerForm = false;
   campaigns: any[] = [];
@@ -166,12 +167,52 @@ export class AdminDashboardComponent implements OnInit {
     this.loadAdminData();
   }
 
+  private readonly titles: Record<string, string[]> = {
+    overview: ['Overview', 'Platform activity at a glance.'],
+    approvals: ['Approvals', 'Campaigns and volunteers waiting for your review.'],
+    campaigns: ['Campaigns', 'Create, edit and manage every campaign.'],
+    volunteers: ['Volunteers', 'Manage volunteer accounts and assignments.']
+  };
+  pageTitle(): string { return this.titles[this.activeTab][0]; }
+  pageSub(): string { return this.titles[this.activeTab][1]; }
+  get pendingTotal(): number { return this.pendingCampaigns.length + this.pendingVolunteers.length + this.needsBankDetailsCampaigns.length; }
+  get totalRaised(): number { return this.campaigns.reduce((s, c) => s + (Number(c.raised) || 0), 0); }
+
+  private memoKey = '';
+  private memo: { donut: any; top: any[] } = { donut: { total: 0, rows: [] }, top: [] };
+  private compute(): void {
+    const key = this.campaigns.map(c => `${c.id}:${c.status}:${c.raised}`).join(',') + `|${this.pendingCampaigns.length}|${this.needsBankDetailsCampaigns.length}`;
+    if (key === this.memoKey) return;
+    this.memoKey = key;
+    const st = (c: any) => String(c.status || '').toLowerCase();
+    const rows = [
+      { label: 'Live', n: this.campaigns.filter(c => st(c) === 'active').length, color: '#6B7A4F' },
+      { label: 'Completed', n: this.campaigns.filter(c => ['completed', 'finished', 'closed'].includes(st(c))).length, color: '#B5601F' },
+      { label: 'Pending approval', n: this.pendingCampaigns.length, color: '#E8A25C' },
+      { label: 'Needs bank details', n: this.needsBankDetailsCampaigns.length, color: '#8A7863' }
+    ];
+    const total = rows.reduce((s, r) => s + r.n, 0);
+    let off = 0;
+    const segs = rows.map(r => { const len = total ? (r.n / total) * 100 : 0; const seg = { ...r, len, off }; off += len; return seg; });
+    const top = [...this.campaigns].sort((a, b) => (Number(b.raised) || 0) - (Number(a.raised) || 0)).slice(0, 6).map(c => {
+      const raised = Number(c.raised) || 0, goal = Number(c.goal ?? c.budget) || 0;
+      return { title: c.title, raised, goal, pct: this.calcPercentage(raised, goal) };
+    });
+    this.memo = { donut: { total, rows: segs }, top };
+  }
+  get donut(): any { this.compute(); return this.memo.donut; }
+  get topCampaigns(): any[] { this.compute(); return this.memo.top; }
+  get liveCount(): number { return this.donut.rows[0].n; }
+
+  @HostListener('document:keydown.escape')
+  closeForms(): void { this.showCreateCampaignForm = false; this.showCreateVolunteerForm = false; }
+
   logout(): void {
     ['token', 'role', 'user_profile'].forEach(k => localStorage.removeItem(k));
     this.router.navigate(['/']);
   }
 
-  setActiveTab(tab: 'campaigns' | 'volunteers'): void {
+  setActiveTab(tab: 'overview' | 'approvals' | 'campaigns' | 'volunteers'): void {
     this.activeTab = tab;
   }
 

@@ -1,5 +1,20 @@
 <div class="min-h-screen bg-[#F8F2E6] dark:bg-[#1F1A0F]">
-<nav class="bg-[#F2E9D8] dark:bg-[#221D12] border-b border-[#E2D3B8] dark:border-[#4F4534] px-4 sm:px-6 lg:px-8 py-2.5 sm:py-4 shadow-xs sticky top-0 z-30">
+<aside class="hidden lg:flex fixed inset-y-0 left-0 z-40 w-64 flex-col bg-[#3E2A1E] text-[#F2E9D8]">
+<div class="flex items-center gap-3 px-6 h-16 shrink-0 border-b border-white/10"><img src="nusrah-logo.png" alt="Nusrah" class="h-9 w-auto"><span class="font-bold text-lg">Nusrah</span></div>
+<p class="px-6 pt-5 pb-2 text-[11px] font-semibold tracking-wide text-[#B9A583]">ADMIN</p>
+<nav class="flex-1 overflow-y-auto px-3 space-y-1">
+<button *ngFor="let n of [{ id: 'overview', label: 'Overview', icon: 'grid-1x2' }, { id: 'approvals', label: 'Approvals', icon: 'check2-circle' }, { id: 'campaigns', label: 'Campaigns', icon: 'megaphone' }, { id: 'volunteers', label: 'Volunteers', icon: 'people' }]" (click)="setActiveTab($any(n.id))" class="side-link" [class.on]="activeTab === n.id">
+<i class="bi" [ngClass]="'bi-' + n.icon"></i><span>{{ n.label }}</span>
+<span *ngIf="n.id === 'approvals' && pendingTotal" class="ml-auto side-count">{{ pendingTotal }}</span>
+</button>
+</nav>
+<div class="p-3 border-t border-white/10 space-y-1">
+<button (click)="themeService.toggleTheme($event)" class="side-link"><i class="bi bi-moon-stars"></i><span>Dark / light</span></button>
+<button (click)="openPasswordModal()" class="side-link"><i class="bi bi-key"></i><span>Change password</span></button>
+<button (click)="logout()" class="side-link"><i class="bi bi-box-arrow-right"></i><span>Log out</span></button>
+</div>
+</aside>
+<nav class="bg-[#F2E9D8] dark:bg-[#221D12] border-b border-[#E2D3B8] dark:border-[#4F4534] px-4 sm:px-6 lg:px-8 py-2.5 sm:py-4 shadow-xs sticky top-0 z-30 lg:hidden">
 <div class="flex justify-between items-center gap-3">
 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
 <img src="nusrah-logo.png" alt="Nusrah" class="h-9 sm:h-10 w-auto object-contain shrink-0">
@@ -11,55 +26,99 @@
 <svg *ngIf="themeService.isDarkMode()" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
 <svg *ngIf="!themeService.isDarkMode()" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
 </button>
-<button (click)="openPasswordModal()" class="cursor-pointer shrink-0 text-xs font-semibold text-[#3E2A1E] dark:text-[#EBE4E0] bg-[#E5D8C0] dark:bg-[#393020] hover:bg-[#DCC9A8] dark:hover:bg-[#413725] px-3 sm:px-4 py-2 rounded-xl transition">🔑<span class="hidden sm:inline"> Change Password</span></button>
+<button (click)="openPasswordModal()" class="cursor-pointer shrink-0 text-xs font-semibold text-[#3E2A1E] dark:text-[#EBE4E0] bg-[#E5D8C0] dark:bg-[#393020] hover:bg-[#DCC9A8] dark:hover:bg-[#413725] px-3 sm:px-4 py-2 rounded-xl transition"><i class="bi bi-key"></i><span class="hidden sm:inline"> Change Password</span></button>
       <button (click)="logout()" class="shrink-0 text-xs font-semibold text-white bg-[#B5432F] hover:bg-[#953825] px-3 sm:px-4 py-2 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-xs">Log Out</button>
 </div>
 </div>
 </nav>
 
-<div class="max-w-7xl mx-auto space-y-6 sm:space-y-8 p-4 pb-24 sm:p-6 lg:p-8">
+<div class="max-w-7xl mx-auto space-y-6 sm:space-y-8 p-4 pb-24 sm:p-6 lg:p-8 lg:ml-64 lg:max-w-none">
 <div class="px-1 pt-1 sm:p-6 sm:bg-[#F2E9D8] dark:sm:bg-[#221D12] sm:rounded-2xl sm:shadow-sm sm:border sm:border-[#E2D3B8] dark:sm:border-[#4F4534] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
 <div>
-<h1 class="text-2xl sm:text-3xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Admin Control Center</h1>
-<p class="text-[#8A7863] dark:text-[#BFB8B1] text-xs sm:text-sm mt-1">Manage platform campaigns, review volunteer submissions, and oversee volunteers.</p>
+<h1 class="text-2xl sm:text-3xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">{{ pageTitle() }}</h1>
+<p class="text-[#8A7863] dark:text-[#BFB8B1] text-xs sm:text-sm mt-1">{{ pageSub() }}</p>
 </div>
-<div class="hidden sm:flex bg-[#E5D8C0] dark:bg-[#393020] p-1.5 rounded-xl gap-2 w-full md:w-auto">
+<div class="hidden">
 <button *ngFor="let t of ['campaigns', 'volunteers']" (click)="setActiveTab($any(t))" [ngClass]="activeTab === t ? 'bg-[#F2E9D8] dark:bg-[#221D12] text-[#3E2A1E] dark:text-[#EBE4E0] shadow-sm font-bold' : 'text-[#5C4433] dark:text-[#EAE5E1] hover:text-[#3E2A1E] dark:hover:text-[#EBE4E0] font-medium'" class="flex-1 md:flex-none px-3 sm:px-5 py-2.5 rounded-lg text-[11px] sm:text-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-sm whitespace-nowrap">{{ t | titlecase }}</button>
 </div>
 </div>
 
-<div *ngIf="activeTab === 'campaigns'" class="space-y-6 sm:space-y-8">
-<div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div *ngIf="activeTab === 'overview'" class="fade-up space-y-4 sm:space-y-6">
+<div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+<div *ngFor="let k of [{ l: 'Total raised', v: totalRaised, i: 'cash-stack', m: true }, { l: 'Live campaigns', v: liveCount, i: 'broadcast' }, { l: 'Awaiting review', v: pendingTotal, i: 'hourglass-split', go: 'approvals' }, { l: 'Volunteers', v: volunteers.length, i: 'people', go: 'volunteers' }]" (click)="k.go && setActiveTab($any(k.go))" class="dcard kpi odo-hover p-4 sm:p-5" [class.cursor-pointer]="k.go">
+<div class="flex items-center justify-between text-[#8A7863] dark:text-[#BFB8B1]"><span class="text-xs font-semibold">{{ k.l }}</span><i class="bi text-lg text-[#B5601F]" [ngClass]="'bi-' + k.i"></i></div>
+<div class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] flex items-baseline gap-0.5"><span *ngIf="k.m">&#8377;</span><span [odometer]="k.v"></span></div>
+</div>
+</div>
+<div class="grid lg:grid-cols-5 gap-4 sm:gap-6">
+<div class="dcard p-5 sm:p-6 lg:col-span-2">
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Campaigns by status</h3>
+<div class="mt-5 flex items-center gap-6 flex-wrap">
+<div class="relative w-40 h-40 shrink-0">
+<svg viewBox="0 0 42 42" class="w-full h-full -rotate-90">
+<circle cx="21" cy="21" r="15.915" fill="none" stroke-width="5" stroke="#E5D8C0" class="dark:stroke-[#393020]"></circle>
+<circle *ngFor="let s of donut.rows" cx="21" cy="21" r="15.915" fill="none" stroke-width="5" class="donut-seg" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.len + ' ' + (100 - s.len)" [attr.stroke-dashoffset]="-s.off"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-2xl font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0]">{{ donut.total }}</span><span class="text-[11px] text-[#8A7863] dark:text-[#BFB8B1]">campaigns</span></div>
+</div>
+<ul class="space-y-2.5 text-sm min-w-0">
+<li *ngFor="let s of donut.rows" class="flex items-center gap-2.5 text-[#5C4433] dark:text-[#EAE5E1]"><span class="w-2.5 h-2.5 rounded-full shrink-0" [style.background]="s.color"></span><span class="truncate">{{ s.label }}</span><span class="ml-auto font-bold pl-3">{{ s.n }}</span></li>
+</ul>
+</div>
+</div>
+<div class="dcard p-5 sm:p-6 lg:col-span-3">
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Top campaigns by funds raised</h3>
+<p *ngIf="topCampaigns.length === 0" class="mt-6 text-sm text-[#8A7863]">No campaigns yet.</p>
+<div class="mt-5 space-y-4">
+<div *ngFor="let c of topCampaigns; let i = index">
+<div class="flex justify-between gap-3 text-xs sm:text-sm"><span class="font-semibold text-[#3E2A1E] dark:text-[#EBE4E0] truncate">{{ c.title }}</span><span class="shrink-0 text-[#5C4433] dark:text-[#EAE5E1]">&#8377;{{ c.raised | number }} <span class="text-[#8A7863]">of &#8377;{{ c.goal | number }}</span></span></div>
+<div class="mt-1.5 h-2.5 rounded-full bg-[#E5D8C0] dark:bg-[#393020] overflow-hidden"><div class="bar-fill h-full rounded-full bg-[#B5601F]" [style.width.%]="c.pct" [style.animation-delay.ms]="i * 90"></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="dcard p-5 sm:p-6">
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Needs your attention</h3>
+<div class="mt-3 divide-y divide-[#E2D3B8] dark:divide-[#4F4534]">
+<button *ngFor="let q of [{ l: 'Campaigns awaiting approval', n: pendingCampaigns.length }, { l: 'Volunteers awaiting approval', n: pendingVolunteers.length }, { l: 'Campaigns missing bank details', n: needsBankDetailsCampaigns.length }]" (click)="setActiveTab('approvals')" class="w-full flex items-center justify-between py-3 text-sm text-left cursor-pointer text-[#5C4433] dark:text-[#EAE5E1] hover:text-[#B5601F] transition-colors">
+<span>{{ q.l }}</span><span class="flex items-center gap-2 font-bold">{{ q.n }}<i class="bi bi-chevron-right text-xs"></i></span>
+</button>
+</div>
+</div>
+</div>
+
+<div *ngIf="activeTab === 'campaigns' || activeTab === 'approvals'" class="space-y-6 sm:space-y-8">
+<div [hidden]="activeTab !== 'approvals'" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
 <div class="flex items-center justify-between mb-4 sm:mb-6">
 <h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Pending Campaign Approvals</h2>
-<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">{{ pendingCampaigns.length }} Pending</span>
+<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-md whitespace-nowrap">{{ pendingCampaigns.length }} Pending</span>
 </div>
 <div *ngIf="pendingCampaigns.length === 0" class="text-sm text-[#A89880] py-8 text-center bg-[#F8F2E6] dark:bg-[#1F1A0F] rounded-xl border border-dashed border-[#E2D3B8] dark:border-[#4F4534] px-4">No pending campaign approvals at this time.</div>
 <ng-container *ngTemplateOutlet="campList; context: { list: pendingCampaigns, pending: true }"></ng-container>
 </div>
 
-<div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div [hidden]="activeTab !== 'approvals'" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
 <div class="flex items-center justify-between mb-4 sm:mb-6">
 <div>
 <h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Needs Bank Details</h2>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1] mt-1">Approved, but hidden from donors until bank transfer details are added.</p>
 </div>
-<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">{{ needsBankDetailsCampaigns.length }} Waiting</span>
+<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-md whitespace-nowrap">{{ needsBankDetailsCampaigns.length }} Waiting</span>
 </div>
 <div *ngIf="needsBankDetailsCampaigns.length === 0" class="text-sm text-[#A89880] py-8 text-center bg-[#F8F2E6] dark:bg-[#1F1A0F] rounded-xl border border-dashed border-[#E2D3B8] dark:border-[#4F4534] px-4">No campaigns are currently waiting on bank details.</div>
 <ng-container *ngTemplateOutlet="campList; context: { list: needsBankDetailsCampaigns, pending: false }"></ng-container>
 </div>
 
-<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div [hidden]="activeTab !== 'campaigns'" class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
 <div>
 <h3 class="text-base sm:text-lg font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Campaign Actions</h3>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1]">Publish new campaigns directly to the live platform feed.</p>
 </div>
-<button (click)="showCreateCampaignForm = !showCreateCampaignForm" class="w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm flex items-center justify-center gap-2"><span>{{ showCreateCampaignForm ? '✕ Close Form' : '+ Publish New Campaign' }}</span></button>
+<button (click)="showCreateCampaignForm = !showCreateCampaignForm" class="w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm flex items-center justify-center gap-2"><span>{{ showCreateCampaignForm ? 'Close form' : '+ Publish New Campaign' }}</span></button>
 </div>
 
-<div *ngIf="showCreateCampaignForm" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
-<h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] mb-6">Add Direct Campaign</h2>
+<div *ngIf="showCreateCampaignForm && activeTab === 'campaigns'" class="modal-form fixed inset-0 m-auto z-50 h-fit max-h-[92vh] w-[min(46rem,calc(100%-1.5rem))] overflow-y-auto bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div class="flex items-center justify-between mb-6"><h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Add Direct Campaign</h2><button type="button" (click)="showCreateCampaignForm = false" aria-label="Close" class="w-9 h-9 rounded-lg cursor-pointer text-[#5C4433] dark:text-[#EAE5E1] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"><i class="bi bi-x-lg"></i></button></div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
 <input type="text" placeholder="Campaign Title" [(ngModel)]="newCampaign.title" class="px-4 py-2.5 border border-[#E2D3B8] dark:border-[#4F4534] rounded-xl focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] outline-none text-base sm:text-sm">
 <input type="text" placeholder="Location" [(ngModel)]="newCampaign.location" class="px-4 py-2.5 border border-[#E2D3B8] dark:border-[#4F4534] rounded-xl focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] outline-none text-base sm:text-sm">
@@ -99,7 +158,7 @@
 <input type="file" (change)="onDocumentProofsSelected($event)" accept="application/pdf" multiple class="w-full text-xs text-[#8A7863] dark:text-[#BFB8B1] file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:font-semibold file:bg-[#EEF0E4] dark:file:bg-[#1A1B13] file:text-[#4B5142] dark:file:text-[#E4E5E2] hover:file:bg-[#E4E6D6] dark:hover:file:bg-[#25261C]">
 <div class="flex flex-wrap gap-2 mt-3" *ngIf="selectedDocumentProofs.length > 0">
 <div *ngFor="let file of selectedDocumentProofs; let i = index" class="bg-[#EEF0E4] dark:bg-[#1A1B13] text-[#3F4438] dark:text-[#E6E7E4] px-3 py-1 rounded-lg text-xs flex items-center gap-2 border border-[#D7DAC0] dark:border-[#484A39] max-w-full">
-<span class="truncate max-w-[10rem] sm:max-w-none">📄 {{ file.name }}</span>
+<span class="truncate max-w-[10rem] sm:max-w-none"><i class="bi bi-file-earmark-text"></i> {{ file.name }}</span>
 <button (click)="removeDocumentProofFile(i)" class="text-[#B5432F] dark:text-[#D56E5C] font-bold hover:text-[#8A3B24] dark:hover:text-[#CA5635] shrink-0">×</button>
 </div>
 </div>
@@ -107,7 +166,7 @@
 </div>
 <div class="mt-6 bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4">
 <div>
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">🏦 Banking & UPI Details</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-bank"></i> Banking & UPI Details</h3>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1] mt-0.5">Optional at this stage, but donors can't transfer funds directly until these are filled in — add them now if you have them.</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -126,11 +185,11 @@
 <button (click)="createCampaign()" [disabled]="creatingCampaign" class="mt-6 w-full sm:w-auto bg-[#B5601F] text-white font-medium px-6 py-3 sm:py-2.5 rounded-xl hover:bg-[#8F4A16] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm text-xs">{{ creatingCampaign ? 'Publishing...' : 'Publish Campaign' }}</button>
 </div>
 
-<div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534] space-y-6">
+<div [hidden]="activeTab !== 'campaigns'" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534] space-y-6">
 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 <div class="flex items-center gap-3 flex-wrap">
 <h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Manage Existing Campaigns</h2>
-<span class="bg-[#F3E7D6] dark:bg-[#241C11] text-[#6B380F] dark:text-[#E0751F] text-xs font-bold px-3 py-1 rounded-full border border-[#E9D3BE] dark:border-[#493A2C] whitespace-nowrap">⭐ Featured: {{ featuredCampaignsCount }}</span>
+<span class="bg-[#F3E7D6] dark:bg-[#241C11] text-[#6B380F] dark:text-[#E0751F] text-xs font-bold px-3 py-1 rounded-md border border-[#E9D3BE] dark:border-[#493A2C] whitespace-nowrap"><i class="bi bi-star-fill"></i> Featured: {{ featuredCampaignsCount }}</span>
 </div>
 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
 <input type="text" [(ngModel)]="campaignSearchQuery" placeholder="Search campaigns..." class="px-3 py-2.5 sm:py-2 border border-[#E2D3B8] dark:border-[#4F4534] rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] w-full sm:w-48">
@@ -147,11 +206,11 @@
 <div class="space-y-3">
 <div class="relative h-40 sm:h-48 bg-[#E5D8C0] dark:bg-[#393020] rounded-xl overflow-hidden group cursor-pointer" (click)="openImageModal(camp.image_url || 'https://via.placeholder.com/150', camp.title)">
 <img [src]="camp.image_url || 'https://via.placeholder.com/150'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-semibold transition">🔍 View Full Image</div>
-<span *ngIf="camp.category" class="absolute top-3 left-3 bg-[#3E2A1E]/85 backdrop-blur-xs text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">{{ camp.category }}</span>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-semibold transition"><i class="bi bi-search"></i> View Full Image</div>
+<span *ngIf="camp.category" class="absolute top-3 left-3 bg-[#3E2A1E]/85 backdrop-blur-xs text-white text-[10px] font-semibold px-2.5 py-1 rounded-md">{{ camp.category }}</span>
 <div class="absolute top-3 right-3 flex items-center gap-1.5">
-<span *ngIf="camp.is_featured" class="bg-[#6B380F] text-white text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider shadow-xs flex items-center gap-1">⭐ Featured</span>
-<span [ngClass]="{'bg-amber-500 text-white': camp.status === 'Pending', 'bg-[#B5601F] text-white': camp.status === 'Active'}" class="text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider shadow-xs">{{ camp.status || 'Active' }}</span>
+<span *ngIf="camp.is_featured" class="bg-[#6B380F] text-white text-[10px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wider shadow-xs flex items-center gap-1"><i class="bi bi-star-fill"></i> Featured</span>
+<span [ngClass]="{'bg-amber-500 text-white': camp.status === 'Pending', 'bg-[#B5601F] text-white': camp.status === 'Active'}" class="text-[10px] px-2.5 py-1 rounded-md font-bold uppercase tracking-wider shadow-xs">{{ camp.status || 'Active' }}</span>
 </div>
 </div>
 <div class="space-y-1">
@@ -172,7 +231,7 @@
 </div>
 <div class="pt-3 border-t border-[#E2D3B8] dark:border-[#4F4534] flex items-center justify-between gap-3">
 <span class="text-[11px] font-medium text-[#A89880] truncate">ID: {{ camp.id.substring(0, 8) }}...</span>
-<button (click)="openCampaignManageModal(camp)" class="bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-xs flex items-center gap-1.5 shrink-0"><span>⚙️ Manage</span></button>
+<button (click)="openCampaignManageModal(camp)" class="bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-xs flex items-center gap-1.5 shrink-0"><span><i class="bi bi-gear"></i> Manage</span></button>
 </div>
 </div>
 </div>
@@ -180,11 +239,11 @@
 </div>
 </div>
 
-<div *ngIf="activeTab === 'volunteers'" class="space-y-6 sm:space-y-8">
-<div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div *ngIf="activeTab === 'volunteers' || activeTab === 'approvals'" class="space-y-6 sm:space-y-8">
+<div [hidden]="activeTab !== 'approvals'" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
 <div class="flex items-center justify-between mb-4 sm:mb-6">
 <h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Pending Volunteer Approvals</h2>
-<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">{{ pendingVolunteers.length }} Pending</span>
+<span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-md whitespace-nowrap">{{ pendingVolunteers.length }} Pending</span>
 </div>
 <div *ngIf="pendingVolunteers.length === 0" class="text-sm text-[#A89880] py-8 text-center bg-[#F8F2E6] dark:bg-[#1F1A0F] rounded-xl border border-dashed border-[#E2D3B8] dark:border-[#4F4534] px-4">No pending volunteer approvals at this time.</div>
 <div class="space-y-4" *ngIf="pendingVolunteers.length > 0">
@@ -205,16 +264,16 @@
 </div>
 </div>
 
-<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div [hidden]="activeTab !== 'volunteers'" class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
 <div>
 <h3 class="text-base sm:text-lg font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Volunteer Actions</h3>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1]">Register new volunteer accounts directly.</p>
 </div>
-<button (click)="showCreateVolunteerForm = !showCreateVolunteerForm" class="w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm flex items-center justify-center gap-2"><span>{{ showCreateVolunteerForm ? '✕ Close Form' : '+ Add New Volunteer' }}</span></button>
+<button (click)="showCreateVolunteerForm = !showCreateVolunteerForm" class="w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm flex items-center justify-center gap-2"><span>{{ showCreateVolunteerForm ? 'Close form' : '+ Add New Volunteer' }}</span></button>
 </div>
 
-<div *ngIf="showCreateVolunteerForm" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
-<h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] mb-6">Add New Volunteer</h2>
+<div *ngIf="showCreateVolunteerForm && activeTab === 'volunteers'" class="modal-form fixed inset-0 m-auto z-50 h-fit max-h-[92vh] w-[min(46rem,calc(100%-1.5rem))] overflow-y-auto bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534]">
+<div class="flex items-center justify-between mb-6"><h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Add New Volunteer</h2><button type="button" (click)="showCreateVolunteerForm = false" aria-label="Close" class="w-9 h-9 rounded-lg cursor-pointer text-[#5C4433] dark:text-[#EAE5E1] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"><i class="bi bi-x-lg"></i></button></div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
 <input type="text" placeholder="Volunteer Name" [(ngModel)]="newVolunteer.name" class="px-4 py-2.5 border border-[#E2D3B8] dark:border-[#4F4534] rounded-xl focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] outline-none text-base sm:text-sm">
 <input type="email" placeholder="Email Address" [(ngModel)]="newVolunteer.email" class="px-4 py-2.5 border border-[#E2D3B8] dark:border-[#4F4534] rounded-xl focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] outline-none text-base sm:text-sm">
@@ -226,7 +285,7 @@
 <button (click)="createVolunteer()" [disabled]="creatingVolunteer" class="mt-6 w-full sm:w-auto bg-[#B5601F] text-white font-medium px-6 py-3 sm:py-2.5 rounded-xl hover:bg-[#8F4A16] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-sm text-xs">{{ creatingVolunteer ? 'Adding...' : 'Add Volunteer' }}</button>
 </div>
 
-<div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534] space-y-6">
+<div [hidden]="activeTab !== 'volunteers'" class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-[#E2D3B8] dark:border-[#4F4534] space-y-6">
 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 <h2 class="text-lg sm:text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Manage Volunteers</h2>
 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
@@ -246,18 +305,18 @@
 <img [src]="vol.photo_url || 'https://via.placeholder.com/150'" (click)="openImageModal(vol.photo_url || 'https://via.placeholder.com/150', vol.name || vol.full_name || 'Volunteer Avatar')" class="w-14 h-14 rounded-full object-cover border border-[#E2D3B8] dark:border-[#4F4534] shadow-xs cursor-pointer hover:opacity-90 transition shrink-0" title="Click to view full image">
 <div class="overflow-hidden">
 <h3 class="text-base font-bold text-[#3E2A1E] dark:text-[#EBE4E0] truncate">{{ vol.name || vol.full_name }}</h3>
-<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">{{ vol.role }}</span>
+<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] text-[10px] px-2.5 py-0.5 rounded-md font-bold uppercase tracking-wider">{{ vol.role }}</span>
 </div>
 </div>
 <div class="space-y-1 text-xs text-[#8A7863] dark:text-[#BFB8B1]">
-<p class="truncate">📧 {{ vol.email }}</p>
-<p class="truncate">📞 {{ vol.phone || 'No phone' }} • 📍 {{ vol.city || 'No city' }}</p>
+<p class="truncate"><i class="bi bi-envelope"></i> {{ vol.email }}</p>
+<p class="truncate"><i class="bi bi-telephone"></i> {{ vol.phone || 'No phone' }} • <i class="bi bi-geo-alt"></i> {{ vol.city || 'No city' }}</p>
 </div>
 <p class="text-xs text-[#5C4433] dark:text-[#EAE5E1] italic bg-[#F8F2E6] dark:bg-[#1F1A0F] p-2.5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] line-clamp-2">Bio: {{ vol.bio || 'N/A' }}</p>
 </div>
 <div class="pt-3 border-t border-[#E2D3B8] dark:border-[#4F4534] flex items-center justify-between gap-3">
 <span class="text-[11px] font-medium text-[#A89880] truncate">Assigned: {{ getVolunteerAssignedCampaigns(vol.id).length }}</span>
-<button (click)="openVolunteerManageModal(vol)" class="bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-xs flex items-center gap-1.5 shrink-0"><span>⚙️ Manage</span></button>
+<button (click)="openVolunteerManageModal(vol)" class="bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md shadow-xs flex items-center gap-1.5 shrink-0"><span><i class="bi bi-gear"></i> Manage</span></button>
 </div>
 </div>
 </div>
@@ -268,8 +327,10 @@
 </div>
 
 <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F8F2E6]/95 dark:bg-[#1F1A0F]/95 backdrop-blur-md border-t border-[#E2D3B8] dark:border-[#4F4534] pb-[env(safe-area-inset-bottom)]" aria-label="Admin sections">
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-4">
 <button *ngFor="let t of [
+{ id: 'overview', label: 'Overview', d: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z' },
+{ id: 'approvals', label: 'Approvals', d: 'M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z' },
 { id: 'campaigns', label: 'Campaigns', d: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z' },
 { id: 'volunteers', label: 'Volunteers', d: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M3 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' }
 ]" (click)="setActiveTab($any(t.id))" [ngClass]="activeTab === t.id ? 'text-[#B5601F] dark:text-[#E8B77C]' : 'text-[#8A7863] dark:text-[#BFB8B1]'" class="flex flex-col items-center justify-center gap-0.5 pt-2 pb-1.5 text-[10px] font-semibold active:scale-90 transition-all duration-150 cursor-pointer">
@@ -287,13 +348,13 @@
 <h2 class="text-base sm:text-lg font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Manage Campaign</h2>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1] truncate">{{ selectedCampaignModal.title }}</p>
 </div>
-<button (click)="closeCampaignManageModal()" class="text-[#A89880] hover:text-[#4A3627] dark:hover:text-[#EAE5E1] text-lg font-bold bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs shrink-0 ml-3">✕</button>
+<button (click)="closeCampaignManageModal()" class="text-[#A89880] hover:text-[#4A3627] dark:hover:text-[#EAE5E1] text-lg font-bold bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs shrink-0 ml-3"><i class="bi bi-x-lg"></i></button>
 </div>
 <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6">
 <div class="sticky -top-4 sm:-top-6 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2 bg-[#F2E9D8]/95 dark:bg-[#221D12]/95 backdrop-blur-sm flex gap-1 overflow-x-auto [scrollbar-width:none]"><button type="button" *ngFor="let t of [['info','Details'],['bank','Bank'],['media','Media'],['docs','Docs'],['team','Team'],['danger','Danger']]" (click)="mTab = t[0]" [class]="'tab-pill ' + (mTab === t[0] ? 'on' : '')">{{ t[1] }}</button></div>
 <div [hidden]="mTab !== 'info'" class="bg-[#F3E7D6] dark:bg-[#241C11] p-4 rounded-xl border border-[#DDBE9E] dark:border-[#64513D] flex items-center justify-between gap-3">
 <div>
-<h3 class="font-bold text-[#4A2609] dark:text-[#E3751C] text-sm flex items-center gap-1.5">⭐ Homepage Featured Status</h3>
+<h3 class="font-bold text-[#4A2609] dark:text-[#E3751C] text-sm flex items-center gap-1.5"><i class="bi bi-star-fill"></i> Homepage Featured Status</h3>
 <p class="text-xs text-[#6B380F] dark:text-[#E0751F]">Feature this campaign prominently in the homepage slideshow.</p>
 </div>
 <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -302,14 +363,14 @@
 </label>
 </div>
 <div *ngIf="selectedCampaignModal.is_featured" [hidden]="mTab !== 'info'" class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-2">
-<label class="text-xs font-bold text-[#4A3627] dark:text-[#EAE5E1] flex items-center gap-1.5">🎬 Slideshow Highlight Details</label>
+<label class="text-xs font-bold text-[#4A3627] dark:text-[#EAE5E1] flex items-center gap-1.5"><i class="bi bi-film"></i> Slideshow Highlight Details</label>
 <p class="text-[11px] text-[#8A7863] dark:text-[#BFB8B1]">A short, important summary shown over the campaign's cover photo in the homepage slideshow (e.g. urgency, key stats, what's needed most). Keep it brief — a sentence or two works best.</p>
 <textarea [(ngModel)]="selectedCampaignModal.featured_highlights" placeholder="e.g. This masjid serves over 500 families and urgently needs a new roof before the rainy season. Just ₹1.2L left to reach the goal!" rows="3" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs w-full outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]"></textarea>
 <button (click)="saveCampaignEdit(selectedCampaignModal)" class="w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs">Save Highlight Details</button>
 </div>
 
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4" [hidden]="mTab !== 'info'">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">✏️ Edit Campaign Information</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-pencil"></i> Edit Campaign Information</h3>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <input [(ngModel)]="selectedCampaignModal.title" placeholder="Campaign Title" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]">
 <input [(ngModel)]="selectedCampaignModal.location" placeholder="Location" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]">
@@ -324,7 +385,7 @@
 </div>
 <textarea [(ngModel)]="selectedCampaignModal.description" placeholder="Description" rows="3" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs w-full outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]"></textarea>
 <div>
-<label class="text-xs font-bold text-[#4A3627] dark:text-[#EAE5E1] block mb-1.5">ℹ️ Masjid Information (shown to donors on the donate page)</label>
+<label class="text-xs font-bold text-[#4A3627] dark:text-[#EAE5E1] block mb-1.5"><i class="bi bi-info-circle"></i> Masjid Information (shown to donors on the donate page)</label>
 <textarea [(ngModel)]="selectedCampaignModal.information" placeholder="Add detailed background about the masjid, construction plans, history, community impact, etc. This will appear under 'About This Campaign & Masjid Project' on the donate page." rows="5" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs w-full outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]"></textarea>
 </div>
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-2">
@@ -333,8 +394,8 @@
 </div>
 
 <div class="bg-[#F2E9D8]/60 dark:bg-[#221D12]/60 p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4" [hidden]="mTab !== 'bank'">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">🏦 Edit Bank & UPI Details</h3>
-<p *ngIf="selectedCampaignModal.status === 'pending_bank_details'" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">⏳ This campaign is approved but hidden from donors. Fill in the Account Number, IFSC Code, and Bank Name below and save — it will go live automatically.</p>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-bank"></i> Edit Bank & UPI Details</h3>
+<p *ngIf="selectedCampaignModal.status === 'pending_bank_details'" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"><i class="bi bi-hourglass-split"></i> This campaign is approved but hidden from donors. Fill in the Account Number, IFSC Code, and Bank Name below and save — it will go live automatically.</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-[11px] font-semibold text-[#6B380F] dark:text-[#E0751F] mb-1">Account Holder Name</label>
@@ -366,13 +427,13 @@
 <span class="text-xs text-[#6B380F] dark:text-[#E0751F] italic">Current UPI QR Code uploaded. Click to enlarge.</span>
 </div>
 <div class="flex flex-col sm:flex-row justify-end pt-2 gap-2 sm:gap-3">
-<button (click)="deleteCampaignBankDetails(selectedCampaignModal)" class="w-full sm:w-auto bg-[#B5432F] hover:bg-[#953825] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center justify-center gap-1"><span>🗑️ Delete Bank & UPI Details</span></button>
+<button (click)="deleteCampaignBankDetails(selectedCampaignModal)" class="w-full sm:w-auto bg-[#B5432F] hover:bg-[#953825] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center justify-center gap-1"><span><i class="bi bi-trash"></i> Delete Bank & UPI Details</span></button>
 <button (click)="saveCampaignBankDetails(selectedCampaignModal)" class="w-full sm:w-auto bg-[#8F4A16] hover:bg-[#4A3627] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs">Save Bank & UPI Details</button>
 </div>
 </div>
 
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4" [hidden]="mTab !== 'media'">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">🖼️ Media & Cover Photo</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-image"></i> Media & Cover Photo</h3>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 <div class="flex flex-col gap-2">
 <label class="text-xs font-semibold text-[#5C4433] dark:text-[#EAE5E1]">Change Cover Photo</label>
@@ -390,8 +451,8 @@
 <div *ngFor="let imgUrl of selectedCampaignModal.additional_images; let i = index" class="relative group rounded-xl overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] h-24">
 <img [src]="imgUrl" class="w-full h-full object-cover">
 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition gap-2">
-<button (click)="openImageModal(imgUrl, 'Progress Photo')" class="bg-[#F2E9D8]/80 dark:bg-[#221D12]/80 text-[#3E2A1E] dark:text-[#EBE4E0] p-1 rounded-md text-xs font-bold hover:bg-[#F2E9D8] dark:hover:bg-[#221D12]">🔍</button>
-<button (click)="deleteProgressImage(selectedCampaignModal, i)" class="bg-[#B5432F] text-white p-1 rounded-md text-xs font-bold hover:bg-[#953825]">🗑️</button>
+<button (click)="openImageModal(imgUrl, 'Progress Photo')" class="bg-[#F2E9D8]/80 dark:bg-[#221D12]/80 text-[#3E2A1E] dark:text-[#EBE4E0] p-1 rounded-md text-xs font-bold hover:bg-[#F2E9D8] dark:hover:bg-[#221D12]"><i class="bi bi-search"></i></button>
+<button (click)="deleteProgressImage(selectedCampaignModal, i)" class="bg-[#B5432F] text-white p-1 rounded-md text-xs font-bold hover:bg-[#953825]"><i class="bi bi-trash"></i></button>
 </div>
 </div>
 </div>
@@ -399,7 +460,7 @@
 </div>
 
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4" [hidden]="mTab !== 'docs'">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">📄 Document Proofs (PDFs)</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-file-earmark-text"></i> Document Proofs (PDFs)</h3>
 <div>
 <label class="text-xs font-semibold text-[#5C4433] dark:text-[#EAE5E1] block mb-1">Upload Additional Document Proofs</label>
 <input type="file" (change)="onDocumentUploadSelected($event, selectedCampaignModal.id)" accept="application/pdf" multiple class="w-full text-xs text-[#8A7863] dark:text-[#BFB8B1] file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:font-semibold file:bg-[#EEF0E4] dark:file:bg-[#1A1B13] file:text-[#4B5142] dark:file:text-[#E4E5E2]">
@@ -409,7 +470,7 @@
 <div *ngIf="!selectedCampaignModal.document_proofs || selectedCampaignModal.document_proofs.length === 0" class="text-xs text-[#A89880] italic">No document proofs uploaded.</div>
 <div class="space-y-2" *ngIf="selectedCampaignModal.document_proofs?.length > 0">
 <div *ngFor="let docUrl of selectedCampaignModal.document_proofs; let i = index" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F2E9D8] dark:bg-[#221D12] p-3 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] text-xs">
-<a [href]="docUrl" target="_blank" class="text-[#5B6048] dark:text-[#DBDCD6] hover:underline font-semibold truncate max-w-md flex items-center gap-2"><span>📄 Document Proof #{{ i + 1 }}</span></a>
+<a [href]="docUrl" target="_blank" class="text-[#5B6048] dark:text-[#DBDCD6] hover:underline font-semibold truncate max-w-md flex items-center gap-2"><span><i class="bi bi-file-earmark-text"></i> Document Proof #{{ i + 1 }}</span></a>
 <button (click)="deleteDocumentProof(selectedCampaignModal, i)" class="text-[#B5432F] dark:text-[#D56E5C] hover:bg-[#FBEAE5] dark:hover:bg-[#22110C] px-3 py-1.5 sm:py-1 rounded-lg font-bold transition w-full sm:w-auto text-center">Delete Document</button>
 </div>
 </div>
@@ -417,17 +478,17 @@
 </div>
 
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-6" [hidden]="mTab !== 'team'">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">🤝 Volunteer Assignments</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-people"></i> Volunteer Assignments</h3>
 <div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-3">
 <div class="flex items-center justify-between">
 <h4 class="text-xs font-bold text-[#3E2A1E] dark:text-[#EBE4E0] uppercase tracking-wider">Already Assigned Volunteers</h4>
-<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] font-semibold text-[10px] px-2 py-0.5 rounded-full">{{ getCampaignAssignedVolunteers(selectedCampaignModal.id).length }} Assigned</span>
+<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] font-semibold text-[10px] px-2 py-0.5 rounded-md">{{ getCampaignAssignedVolunteers(selectedCampaignModal.id).length }} Assigned</span>
 </div>
 <div *ngIf="getCampaignAssignedVolunteers(selectedCampaignModal.id).length === 0" class="text-xs text-[#A89880] italic py-2">No volunteers assigned to this campaign yet.</div>
 <div class="flex flex-wrap gap-2" *ngIf="getCampaignAssignedVolunteers(selectedCampaignModal.id).length > 0">
 <div *ngFor="let vol of getCampaignAssignedVolunteers(selectedCampaignModal.id)" class="bg-[#F2DFC4] dark:bg-[#332715] text-[#3E2A1E] dark:text-[#EBE4E0] px-3 py-2 rounded-xl text-xs flex items-center gap-3 font-medium border border-[#E2D3B8] dark:border-[#4F4534] shadow-2xs">
-<span class="flex items-center gap-1.5">👤 <strong>{{ vol.name || vol.full_name }}</strong></span>
-<button (click)="unassignVolunteerFromCampaignModal(selectedCampaignModal.id, vol.id)" class="text-[#B5432F] dark:text-[#D56E5C] hover:text-[#7A2E1D] dark:hover:text-[#CE4E31] bg-[#F2E9D8] dark:bg-[#221D12] hover:bg-[#FBEAE5] dark:hover:bg-[#22110C] px-2 py-1 rounded-lg transition font-bold text-[11px] border border-[#E8B6A8] dark:border-[#5B3B32] flex items-center gap-1"><span>Unassign ✕</span></button>
+<span class="flex items-center gap-1.5"><i class="bi bi-person"></i> <strong>{{ vol.name || vol.full_name }}</strong></span>
+<button (click)="unassignVolunteerFromCampaignModal(selectedCampaignModal.id, vol.id)" class="text-[#B5432F] dark:text-[#D56E5C] hover:text-[#7A2E1D] dark:hover:text-[#CE4E31] bg-[#F2E9D8] dark:bg-[#221D12] hover:bg-[#FBEAE5] dark:hover:bg-[#22110C] px-2 py-1 rounded-lg transition font-bold text-[11px] border border-[#E8B6A8] dark:border-[#5B3B32] flex items-center gap-1"><span>Unassign <i class="bi bi-x-lg"></i></span></button>
 </div>
 </div>
 </div>
@@ -469,11 +530,11 @@
 <h2 class="text-base sm:text-lg font-bold text-[#3E2A1E] dark:text-[#EBE4E0]">Manage Volunteer</h2>
 <p class="text-xs text-[#8A7863] dark:text-[#BFB8B1] truncate">{{ selectedVolunteerModal.name || selectedVolunteerModal.full_name }}</p>
 </div>
-<button (click)="closeVolunteerManageModal()" class="text-[#A89880] hover:text-[#4A3627] dark:hover:text-[#EAE5E1] text-lg font-bold bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs shrink-0 ml-3">✕</button>
+<button (click)="closeVolunteerManageModal()" class="text-[#A89880] hover:text-[#4A3627] dark:hover:text-[#EAE5E1] text-lg font-bold bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs shrink-0 ml-3"><i class="bi bi-x-lg"></i></button>
 </div>
 <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6">
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-4">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">✏️ Edit Volunteer Profile</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-pencil"></i> Edit Volunteer Profile</h3>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <input [(ngModel)]="selectedVolunteerModal.name" placeholder="Full Name" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]">
 <input [(ngModel)]="selectedVolunteerModal.email" placeholder="Email Address" class="px-3 py-2.5 border border-[#DCC9A8] dark:border-[#5D513C] rounded-xl text-base sm:text-xs outline-none focus:ring-2 focus:ring-[#B5601F] dark:focus:ring-[#DF8642] bg-[#F2E9D8] dark:bg-[#221D12]">
@@ -485,17 +546,17 @@
 </div>
 
 <div class="bg-[#F8F2E6] dark:bg-[#1F1A0F] p-4 sm:p-5 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-6">
-<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2">📋 Campaign Assignments</h3>
+<h3 class="font-bold text-[#3E2A1E] dark:text-[#EBE4E0] text-sm flex items-center gap-2"><i class="bi bi-clipboard-check"></i> Campaign Assignments</h3>
 <div class="bg-[#F2E9D8] dark:bg-[#221D12] p-4 rounded-xl border border-[#E2D3B8] dark:border-[#4F4534] space-y-3">
 <div class="flex items-center justify-between">
 <h4 class="text-xs font-bold text-[#3E2A1E] dark:text-[#EBE4E0] uppercase tracking-wider">Already Assigned Campaigns</h4>
-<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] font-semibold text-[10px] px-2 py-0.5 rounded-full">{{ getVolunteerAssignedCampaigns(selectedVolunteerModal.id).length }} Managed</span>
+<span class="bg-[#F2DFC4] dark:bg-[#332715] text-[#8F4A16] dark:text-[#DD7222] font-semibold text-[10px] px-2 py-0.5 rounded-md">{{ getVolunteerAssignedCampaigns(selectedVolunteerModal.id).length }} Managed</span>
 </div>
 <div *ngIf="getVolunteerAssignedCampaigns(selectedVolunteerModal.id).length === 0" class="text-xs text-[#A89880] italic py-2">This volunteer is not assigned to any campaigns.</div>
 <div class="flex flex-wrap gap-2" *ngIf="getVolunteerAssignedCampaigns(selectedVolunteerModal.id).length > 0">
 <div *ngFor="let camp of getVolunteerAssignedCampaigns(selectedVolunteerModal.id)" class="bg-[#F2DFC4] dark:bg-[#332715] text-[#3E2A1E] dark:text-[#EBE4E0] px-3 py-2 rounded-xl text-xs flex items-center gap-3 font-medium border border-[#E2D3B8] dark:border-[#4F4534] shadow-2xs">
-<span class="flex items-center gap-1.5">📌 <strong>{{ camp.title }}</strong></span>
-<button (click)="unassignCampaignFromVolunteerModal(selectedVolunteerModal.id, camp.id)" class="text-[#B5432F] dark:text-[#D56E5C] hover:text-[#7A2E1D] dark:hover:text-[#CE4E31] bg-[#F2E9D8] dark:bg-[#221D12] hover:bg-[#FBEAE5] dark:hover:bg-[#22110C] px-2 py-1 rounded-lg transition font-bold text-[11px] border border-[#E8B6A8] dark:border-[#5B3B32] flex items-center gap-1"><span>Unassign ✕</span></button>
+<span class="flex items-center gap-1.5"><i class="bi bi-pin-angle"></i> <strong>{{ camp.title }}</strong></span>
+<button (click)="unassignCampaignFromVolunteerModal(selectedVolunteerModal.id, camp.id)" class="text-[#B5432F] dark:text-[#D56E5C] hover:text-[#7A2E1D] dark:hover:text-[#CE4E31] bg-[#F2E9D8] dark:bg-[#221D12] hover:bg-[#FBEAE5] dark:hover:bg-[#22110C] px-2 py-1 rounded-lg transition font-bold text-[11px] border border-[#E8B6A8] dark:border-[#5B3B32] flex items-center gap-1"><span>Unassign <i class="bi bi-x-lg"></i></span></button>
 </div>
 </div>
 </div>
@@ -533,7 +594,7 @@
 <div class="relative max-w-4xl w-full bg-[#3E2A1E] rounded-2xl overflow-hidden shadow-2xl border border-[#2E2015]" (click)="$event.stopPropagation()">
 <div class="px-4 sm:px-6 py-3 sm:py-4 border-b border-[#2E2015] flex justify-between items-center bg-[#1F150E]">
 <h3 class="text-white font-bold text-sm truncate">{{ imageModalTitle || 'Image Preview' }}</h3>
-<button (click)="closeImageModal()" class="text-[#A89880] hover:text-white text-lg font-bold bg-[#2E2015] w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 ml-3">✕</button>
+<button (click)="closeImageModal()" class="text-[#A89880] hover:text-white text-lg font-bold bg-[#2E2015] w-8 h-8 rounded-full flex items-center justify-center transition shrink-0 ml-3"><i class="bi bi-x-lg"></i></button>
 </div>
 <div class="p-4 sm:p-6 flex items-center justify-center bg-[#3E2A1E] max-h-[75vh]">
 <img [src]="imageModalUrl" class="max-w-full max-h-[70vh] object-contain rounded-xl shadow-lg border border-[#2E2015]">

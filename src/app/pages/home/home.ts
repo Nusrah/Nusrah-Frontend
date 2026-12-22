@@ -4,12 +4,12 @@ import { HttpClient } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { OdometerDirective } from '../../odometer';
-import { MagneticDirective, DecodeDirective } from '../../fx';
+import { MagneticDirective } from '../../fx';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, OdometerDirective, MagneticDirective, DecodeDirective],
+  imports: [CommonModule, RouterModule, FormsModule, OdometerDirective, MagneticDirective],
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })

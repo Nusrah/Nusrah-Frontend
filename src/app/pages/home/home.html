@@ -24,7 +24,7 @@
               <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] leading-tight">Donate Directly. Give with Confidence.</h2>
               <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm sm:text-base leading-relaxed">Nusrah connects you directly with verified Masjids, orphanages, NGOs, schools, medical cases, and community projects—no intermediaries, with every donation backed by transparency, updates, and accountability.</p>
               <div class="flex flex-wrap gap-2">
-                <span *ngFor="let c of ['Verified campaigns', 'Direct to beneficiaries', 'Live progress updates']" class="inline-flex items-center gap-1.5 rounded-full bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] px-3 py-1.5 text-xs font-medium text-[#4A3627] dark:text-[#EAE5E1]"><span class="text-[#B5601F] dark:text-[#DF8642] font-bold">✓</span>{{ c }}</span>
+                <span *ngFor="let c of ['Verified campaigns', 'Direct to beneficiaries', 'Live progress updates']" class="inline-flex items-center gap-1.5 rounded-md bg-[#F2E9D8] dark:bg-[#221D12] border border-[#E2D3B8] dark:border-[#4F4534] px-3 py-1.5 text-xs font-medium text-[#4A3627] dark:text-[#EAE5E1]"><span class="text-[#B5601F] dark:text-[#DF8642] font-bold"><i class="bi bi-check-lg"></i></span>{{ c }}</span>
               </div>
               <ng-container *ngTemplateOutlet="verseTpl; context: { $implicit: heroVerses[0] }"></ng-container>
               <div class="pt-1"><a magnetic routerLink="/campaigns" class="block sm:inline-block text-center w-full sm:w-auto bg-[#B5601F] hover:bg-[#8F4A16] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Explore Campaigns</a></div>
@@ -48,7 +48,7 @@
               <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] leading-tight">Calculate Your Zakah and Donate</h2>
               <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm sm:text-base leading-relaxed">Work out your 2.5% Zakah on cash, gold, silver, business assets, and investments against the Nisab threshold—then give it directly to verified causes.</p>
               <div class="space-y-2 text-sm text-[#4A3627] dark:text-[#EAE5E1]">
-                <div *ngFor="let s of [{ b: 'Purifies your wealth', t: 'and brings barakah.' }, { b: 'Lifts the poor, orphans, and the needy', t: 'with direct support.' }, { b: 'Keeps wealth circulating', t: 'and communities strong.' }]" class="flex items-start gap-3"><span class="text-[#B5601F] dark:text-[#DF8642] font-bold shrink-0">✓</span><span><strong class="text-[#3E2A1E] dark:text-[#EBE4E0]">{{ s.b }}</strong> {{ s.t }}</span></div>
+                <div *ngFor="let s of [{ b: 'Purifies your wealth', t: 'and brings barakah.' }, { b: 'Lifts the poor, orphans, and the needy', t: 'with direct support.' }, { b: 'Keeps wealth circulating', t: 'and communities strong.' }]" class="flex items-start gap-3"><span class="text-[#B5601F] dark:text-[#DF8642] font-bold shrink-0"><i class="bi bi-check-lg"></i></span><span><strong class="text-[#3E2A1E] dark:text-[#EBE4E0]">{{ s.b }}</strong> {{ s.t }}</span></div>
               </div>
               <ng-container *ngTemplateOutlet="verseTpl; context: { $implicit: heroVerses[2] }"></ng-container>
               <div class="pt-1"><button (click)="scrollToZakat()" class="block sm:inline-block text-center w-full sm:w-auto bg-[#3E2A1E] hover:bg-[#2E2015] text-[#F8F2E6] font-medium px-6 py-3 rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Calculate Your Zakah</button></div>
@@ -57,7 +57,7 @@
           </div>
         </div>
         
-        <div *ngIf="showSwipeHint" class="sm:hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-black/60 backdrop-blur-xs text-white text-xs font-medium px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg"><span class="swipe-nudge-left">‹</span><span>Swipe to explore</span><span class="swipe-nudge">›</span></div>
+        <div *ngIf="showSwipeHint" class="sm:hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 pointer-events-none bg-black/60 backdrop-blur-xs text-white text-xs font-medium px-3.5 py-1.5 rounded-md flex items-center gap-2 shadow-lg"><span class="swipe-nudge-left">‹</span><span>Swipe to explore</span><span class="swipe-nudge">›</span></div>
         <button type="button" (click)="prevHeroSlide()" aria-label="Previous slide" class="absolute top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-12 h-12 rounded-xl text-[#3E2A1E] dark:text-[#F2E9D8] hover:bg-[#B5601F] hover:text-[#F8F2E6] hover:scale-110 active:scale-95 transition-all duration-300 ease-out cursor-pointer left-3"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button type="button" (click)="nextHeroSlide()" aria-label="Next slide" class="absolute top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-12 h-12 rounded-xl text-[#3E2A1E] dark:text-[#F2E9D8] hover:bg-[#B5601F] hover:text-[#F8F2E6] hover:scale-110 active:scale-95 transition-all duration-300 ease-out cursor-pointer right-3"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="absolute inset-x-0 bottom-2 sm:bottom-4 z-20 flex items-center justify-center gap-2 pointer-events-none">
@@ -69,15 +69,15 @@
   <section class="w-full" *ngIf="!loading && campaigns.length > 0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-14 pb-2">
       <div class="text-left sm:text-center max-w-2xl mx-auto mb-4 sm:mb-10">
-        <h2 decode class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] tracking-tight">Featured Campaigns</h2>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] tracking-tight">Featured Campaigns</h2>
         <p class="text-[#8A7863] dark:text-[#BFB8B1] mt-2 text-sm sm:text-base">Discover verified causes making real impact in communities</p>
       </div>
       <div class="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pt-1 pb-4 sm:pt-0 sm:pb-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div *ngFor="let camp of campaigns; let i = index" [style.animation-delay.ms]="i * 70" class="reveal min-w-[86%] snap-center shrink-0 sm:min-w-0 sm:shrink bg-[#F8F2E6] dark:bg-[#221D12] rounded-2xl overflow-hidden border border-[#E2D3B8] dark:border-[#4F4534] shadow-md sm:shadow-sm flex flex-col transition-all duration-300 ease-out md:hover:-translate-y-1 hover:shadow-lg">
           <div class="relative h-52 sm:h-48 w-full bg-[#3E2A1E]">
             <img [src]="camp.image_url || 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&q=80&w=800'" [alt]="camp.title || camp.name" class="w-full h-full object-cover">
-            <span class="absolute top-3 right-3 bg-[#6B7A4F] text-[#F8F2E6] text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full">{{ (camp.status || 'Active') | titlecase }}</span>
-            <span *ngIf="camp.location" class="absolute bottom-3 left-3 bg-black/50 backdrop-blur-xs text-[#F8F2E6] text-[10px] sm:text-xs font-medium px-2.5 py-1 rounded-lg">📍 {{ camp.location }}</span>
+            <span class="absolute top-3 right-3 bg-[#6B7A4F] text-[#F8F2E6] text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-md">{{ (camp.status || 'Active') | titlecase }}</span>
+            <span *ngIf="camp.location" class="absolute bottom-3 left-3 bg-black/50 backdrop-blur-xs text-[#F8F2E6] text-[10px] sm:text-xs font-medium px-2.5 py-1 rounded-lg"><i class="bi bi-geo-alt"></i> {{ camp.location }}</span>
           </div>
           <div class="p-4 sm:p-5 flex flex-col flex-1">
             <h3 class="text-xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] leading-snug">{{ camp.title || camp.name }}</h3>
@@ -89,10 +89,10 @@
             <div class="hidden sm:block mt-1.5 w-full bg-[#E2D3B8] dark:bg-[#4F4534] rounded-full h-2 overflow-hidden"><div class="bg-[#B5601F] h-full rounded-full transition-all duration-500" [style.width.%]="(camp.progress || 0) > 100 ? 100 : (camp.progress || 0)"></div></div>
             <div class="sm:hidden mt-3">
               <div class="w-full bg-[#E2D3B8] dark:bg-[#4F4534] rounded-full h-2.5 overflow-hidden"><div class="bg-[#6B7A4F] h-full rounded-full transition-all duration-500" [style.width.%]="getPercent(camp)"></div></div>
-              <p class="mt-2 text-sm text-[#5C4433] dark:text-[#EAE5E1]"><span class="font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] text-base">₹<span [odometer]="camp.raised || 0"></span></span> raised of ₹{{ (camp.goal || camp.budget || 0) | number }}</p>
+              <p class="mt-2 text-sm text-[#5C4433] dark:text-[#EAE5E1]"><span class="font-extrabold text-[#3E2A1E] dark:text-[#EBE4E0] text-base">₹{{ (camp.raised || 0) | number }}</span> raised of ₹{{ (camp.goal || camp.budget || 0) | number }}</p>
               <p class="mt-0.5 text-xs text-[#8A7863] dark:text-[#BFB8B1]">{{ getPercent(camp) | number:'1.0-0' }}% funded · {{ camp.reach || 0 }} {{ (camp.reach || 0) === 1 ? 'donor' : 'donors' }}</p>
             </div>
-            <div class="mt-auto pt-5"><a [routerLink]="['/donate', camp.id]" class="block text-center w-full bg-[#3E2A1E] hover:bg-[#2E2015] text-[#F8F2E6] font-medium px-6 py-3 rounded-full sm:rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Donate Now</a></div>
+            <div class="mt-auto pt-5"><a [routerLink]="['/donate', camp.id]" class="block text-center w-full bg-[#3E2A1E] hover:bg-[#2E2015] text-[#F8F2E6] font-medium px-6 py-3 rounded-md sm:rounded-xl shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Donate Now</a></div>
           </div>
         </div>
       </div>
@@ -115,7 +115,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           <div *ngFor="let t of ['Donate directly to verified beneficiaries', 'No money passes through Nusrah', 'Verified by our team and volunteers', 'Receive regular campaign updates', 'Know exactly where your contribution goes', 'Pay securely with UPI, card, or netbanking']" class="flex items-center gap-3 p-4 rounded-xl bg-[#F2E9D8] dark:bg-[#221D12]">
-            <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg shrink-0">✓</span>
+            <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg shrink-0"><i class="bi bi-check-lg"></i></span>
             <p class="text-[#4A3627] dark:text-[#EAE5E1] text-sm font-medium">{{ t }}</p>
           </div>
         </div>
@@ -180,8 +180,8 @@
             { n: stats.communities_supported, l: 'Communities' },
             { n: stats.active_volunteers, l: 'Volunteers' },
             { n: stats.finished_campaigns, l: 'Completed' }
-          ]" class="px-0.5">
-            <h3 class="text-3xl font-extrabold text-[#E8A25C] leading-none">{{ s.n }}</h3>
+          ]" class="odo-hover px-0.5">
+            <h3 class="text-3xl font-extrabold text-[#E8A25C] leading-none"><span [odometer]="s.n"></span></h3>
             <p class="mt-2 text-[11px] font-bold text-white leading-tight">{{ s.l }}</p>
           </div>
         </div>
@@ -193,8 +193,8 @@
             { n: stats.communities_supported, l: 'Communities Supported', d: 'Masjids, schools, medical cases' },
             { n: stats.active_volunteers, l: 'Volunteers', d: 'Helping verify across locations' },
             { n: stats.finished_campaigns, l: 'Completed Causes', d: 'Successfully funded and closed' }
-          ]; let i = index" [ngClass]="i > 1 ? 'pt-6 lg:pt-0 border-t border-[#5C4433]/60 lg:border-t-0' : 'pt-0'" class="text-center px-2 sm:px-4">
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#E8A25C] mb-1">{{ s.n }}</h3>
+          ]; let i = index" [ngClass]="i > 1 ? 'pt-6 lg:pt-0 border-t border-[#5C4433]/60 lg:border-t-0' : 'pt-0'" class="odo-hover text-center px-2 sm:px-4">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#E8A25C] mb-1"><span [odometer]="s.n"></span></h3>
             <p class="text-[#F8F2E6] font-semibold text-xs sm:text-sm">{{ s.l }}</p>
             <span class="text-[10px] sm:text-[11px] text-[#C9B79C] mt-1 block">{{ s.d }}</span>
           </div>
@@ -220,11 +220,11 @@
           <div class="grid transition-[grid-template-rows] duration-300 ease-out" [ngClass]="isZakatInfoOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
             <div class="overflow-hidden min-h-0">
               <div class="px-4 pb-4 space-y-4">
-                <div class="inline-block bg-[#F8F2E6] dark:bg-[#1F1A0F] text-[#8F4A16] dark:text-[#DD7222] text-[10px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Spiritual & Social Significance</div>
+                <div class="inline-block bg-[#F8F2E6] dark:bg-[#1F1A0F] text-[#8F4A16] dark:text-[#DD7222] text-[10px] font-semibold px-3 py-1 rounded-md uppercase tracking-wider">Spiritual & Social Significance</div>
                 <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm leading-relaxed">Zakah is the third pillar of Islam, serving as a mandatory act of worship and financial obligation for every qualifying Muslim. Beyond its profound spiritual purification, it acts as an economic equalizer designed to eradicate poverty and support those in dire need.</p>
                 <div class="space-y-3">
                   <div *ngFor="let s of zakatImportancePoints" class="flex items-start gap-3">
-                    <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg mt-0.5 shrink-0">✓</span>
+                    <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg mt-0.5 shrink-0"><i class="bi bi-check-lg"></i></span>
                     <p class="text-[#4A3627] dark:text-[#EAE5E1] text-sm"><strong class="text-[#3E2A1E] dark:text-[#EBE4E0]">{{ s.b }}</strong> {{ s.t }}</p>
                   </div>
                 </div>
@@ -235,9 +235,9 @@
         <div class="bg-[#F2E9D8] dark:bg-[#221D12] rounded-2xl shadow-lg overflow-hidden border border-[#F2DFC4] dark:border-[#443623] flex flex-col transition-all duration-300 ease-out md:hover:-translate-y-1 hover:shadow-2xl">
           <div class="h-48 sm:h-60 w-full bg-[#3E2A1E] overflow-hidden relative flex items-center justify-center p-5 sm:p-6 text-center">
             <div class="absolute inset-0 bg-gradient-to-tr from-[#2A1B12] to-[#6B380F] opacity-90"></div>
-            <span class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 bg-[#B5601F]/30 border border-[#C97B3D]/40 text-[#E2D3B8] text-[10px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">Obligatory Pillar of Islam</span>
+            <span class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 bg-[#B5601F]/30 border border-[#C97B3D]/40 text-[#E2D3B8] text-[10px] sm:text-xs font-bold px-3.5 py-1.5 rounded-md uppercase tracking-wider">Obligatory Pillar of Islam</span>
             <h3 class="relative z-10 text-[#F8F2E6] text-xl sm:text-2xl font-extrabold tracking-tight">Fulfill Your Zakah Easily</h3>
-            <span class="absolute bottom-3 left-3 bg-black/40 backdrop-blur-xs text-[#F8F2E6] text-[10px] sm:text-xs font-medium px-3 py-1 rounded-lg">💡 2.5% Annual Purification</span>
+            <span class="absolute bottom-3 left-3 bg-black/40 backdrop-blur-xs text-[#F8F2E6] text-[10px] sm:text-xs font-medium px-3 py-1 rounded-lg"><i class="bi bi-lightbulb"></i> 2.5% Annual Purification</span>
           </div>
           <div class="p-5 sm:p-8 flex-1 flex flex-col justify-between space-y-5 sm:space-y-6">
             <div>
@@ -251,7 +251,7 @@
           </div>
         </div>
         <div class="hidden sm:block space-y-4 sm:space-y-6">
-          <div class="inline-block bg-[#F2E9D8] dark:bg-[#221D12] text-[#8F4A16] dark:text-[#DD7222] text-[10px] sm:text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Spiritual & Social Significance</div>
+          <div class="inline-block bg-[#F2E9D8] dark:bg-[#221D12] text-[#8F4A16] dark:text-[#DD7222] text-[10px] sm:text-xs font-semibold px-3 py-1 rounded-md uppercase tracking-wider">Spiritual & Social Significance</div>
           <h2 class="text-2xl sm:text-3xl font-bold text-[#3E2A1E] dark:text-[#EBE4E0] tracking-tight">The Importance of Zakah in Community Well-being</h2>
           <p class="text-[#5C4433] dark:text-[#EAE5E1] text-sm sm:text-base leading-relaxed">Zakah is the third pillar of Islam, serving as a mandatory act of worship and financial obligation for every qualifying Muslim. Beyond its profound spiritual purification, it acts as an economic equalizer designed to eradicate poverty and support those in dire need.</p>
           <div class="space-y-3 pt-2">
@@ -260,7 +260,7 @@
               { b: 'Direct Social Impact:', t: 'Directly empowers the poor, needy, orphans, and distressed educational or medical cases without intermediaries.' },
               { b: 'Economic Circulation:', t: 'Prevents wealth concentration in few hands and fosters robust community solidarity and mutual trust.' }
             ]" class="flex items-start gap-3">
-              <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg mt-0.5 shrink-0">✓</span>
+              <span class="text-[#B5601F] dark:text-[#DF8642] font-bold text-lg mt-0.5 shrink-0"><i class="bi bi-check-lg"></i></span>
               <p class="text-[#4A3627] dark:text-[#EAE5E1] text-sm"><strong class="text-[#3E2A1E] dark:text-[#EBE4E0]">{{ s.b }}</strong> {{ s.t }}</p>
             </div>
           </div>
@@ -281,7 +281,7 @@
       </span>
       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 w-5 h-5 text-[#E8A25C] transition-transform duration-300" [ngClass]="isWelcomeInfoOpen ? 'rotate-180' : ''"><path d="M6 9l6 6 6-6"/></svg>
     </button>
-    <button type="button" (click)="closeWelcomeModal()" aria-label="Close" class="shrink-0 text-[#E2D3B8] hover:text-white text-lg font-bold w-8 h-8 flex items-center justify-center cursor-pointer">✕</button>
+    <button type="button" (click)="closeWelcomeModal()" aria-label="Close" class="shrink-0 text-[#E2D3B8] hover:text-white text-lg font-bold w-8 h-8 flex items-center justify-center cursor-pointer"><i class="bi bi-x-lg"></i></button>
   </div>
   <div class="grid transition-[grid-template-rows] duration-300 ease-out" [ngClass]="isWelcomeInfoOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
     <div class="overflow-hidden min-h-0">
@@ -292,7 +292,7 @@
         </div>
         <div class="space-y-2.5">
           <div *ngFor="let s of welcomePoints" class="flex items-start gap-3">
-            <span class="text-[#E8A25C] font-bold text-lg mt-0.5 shrink-0">✓</span>
+            <span class="text-[#E8A25C] font-bold text-lg mt-0.5 shrink-0"><i class="bi bi-check-lg"></i></span>
             <p class="text-[#E2D3B8] text-sm"><strong class="text-[#F8F2E6]">{{ s.b }}</strong> {{ s.t }}</p>
           </div>
         </div>
@@ -315,7 +315,7 @@
           <p class="text-[#E8A25C] text-[10px] sm:text-xs font-medium tracking-wide uppercase mt-0.5">Aid that anchors you to Jannah</p>
         </div>
       </div>
-      <button (click)="closeWelcomeModal()" aria-label="Close" class="text-[#E2D3B8] hover:text-white text-xl font-bold px-2 py-1 cursor-pointer">✕</button>
+      <button (click)="closeWelcomeModal()" aria-label="Close" class="text-[#E2D3B8] hover:text-white text-xl font-bold px-2 py-1 cursor-pointer"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
       <div>
@@ -324,7 +324,7 @@
       </div>
       <div class="space-y-3 pt-1">
         <div *ngFor="let s of welcomePoints" class="flex items-start gap-3">
-          <span class="text-[#E8A25C] font-bold text-lg mt-0.5 shrink-0">✓</span>
+          <span class="text-[#E8A25C] font-bold text-lg mt-0.5 shrink-0"><i class="bi bi-check-lg"></i></span>
           <p class="text-[#E2D3B8] text-sm"><strong class="text-[#F8F2E6]">{{ s.b }}</strong> {{ s.t }}</p>
         </div>
       </div>
@@ -340,7 +340,7 @@
     <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0 bg-[#F8F2E6] dark:bg-[#1F1A0F]"><div class="w-10 h-1.5 rounded-full bg-[#DCC9A8] dark:bg-[#4F4534]"></div></div>
     <div class="bg-[#B5601F] px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between text-[#F8F2E6] shrink-0">
       <h3 class="font-bold text-base sm:text-lg">Interactive Zakah Calculator</h3>
-      <button (click)="closeZakatModal()" class="text-[#F2DFC4] hover:text-[#F8F2E6] text-xl font-bold px-2 py-1 cursor-pointer">✕</button>
+      <button (click)="closeZakatModal()" class="text-[#F2DFC4] hover:text-[#F8F2E6] text-xl font-bold px-2 py-1 cursor-pointer"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
       <p class="text-[#8A7863] dark:text-[#BFB8B1] text-xs">Enter your total assets and liabilities below. Zakah (2.5%) is applicable if your net accumulated wealth meets or exceeds the Nisab threshold.</p>
